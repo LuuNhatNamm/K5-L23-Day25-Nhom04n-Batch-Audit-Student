@@ -1,16 +1,27 @@
-﻿"lot","frame","box_id","class","pass","reviewer","opened","code","level","scope","fixed","note"
-"lo2","s02f22","p19","Car","2","P1","Y","","","box","N","pp_id=p19. Script T3: tâm box trừ tâm điểm LiDAR (+0.702; +0.159) m, 265 điểm. Nghi E7. P1 đã soi CVAT. Chờ ghi kết quả quan sát."
-"lo2","s01f44","p7","Car","2","P1","Y","","","box","N","pp_id=p7. Script T3: tâm box trừ tâm điểm LiDAR (+0.857; +0.531) m, 94 điểm. Nghi E7. P1 đã soi CVAT. Chờ ghi kết quả quan sát."
-"lo2","s04f12","p19","Car","2","P1","Y","","","box","N","pp_id=p19. Script T3: tâm box trừ tâm điểm LiDAR (+0.675; +0.736) m, 1810 điểm. Nghi E7. P1 đã soi CVAT. Chờ ghi kết quả quan sát."
-"lo1","s01f29","p19","Cyclist","2","P1","Y","","","box","N","pp_id=147. Script T3: đáy box cao hơn mặt đất ước lượng +0.209 m, dưới ngưỡng E2. Mẫu gần trung vị của class. P1 đã soi CVAT. Chờ ghi kết quả quan sát."
-"lo1","s05f39","p24","Cyclist","2","P1","Y","","","box","N","pp_id=658. Script T3: đáy box cao hơn mặt đất ước lượng +0.416 m, có cờ E2. P1 đã soi CVAT. Chờ ghi kết quả quan sát."
-"lo1","s01f59","p17","Pedestrian","2","P1","Y","","","box","N","pp_id=430. Script T3: đáy box cao hơn mặt đất ước lượng +0.414 m, có cờ E2 và E3. Ưu tiên soi Side để xác minh E2. P1 đã soi CVAT. Chờ ghi kết quả quan sát."
-"lo3","s03f45","72","Pedestrian","","P2","Y","","","","","đúng lỗi L-Z"
-"lo3","s05f24","162","Pedestrian","","P2","Y","","","","","đúng lỗi L-Z"
-"lo3","s05f24","179","Cyclist","","P2","Y","","","","","không có lỗi L-Z"
-"lo3","s03f14","43","Car","","P2","Y","","","","","đúng lỗi L-Z"
-"lo4","s02f06","29","Cyclist","","P2","Y","","","","","đúng lỗi L-Z"
-"lo4","s03f52","91","Cyclist","","P2","Y","","","","","đúng lỗi L-Z"
-"lo4","s03f52","75","Car","","P2","Y","","","","","không có lỗi L-Z"
-"lo4","s04f07","106","Car","","P2","Y","","","","","đúng lỗi L-Z"
-"lo4","s02f27","p19","Car","2","P3","Y","","","box","N","pp_id=959. Soi bản pre-label gốc trên CVAT máy Thủy. Chưa thấy xe, chưa xác minh được lỗi."
+lot,frame,box_id,class,pass,reviewer,opened,code,level,scope,fixed,note
+lo2,s02f22,p19,Car,2,P1,Y,,,box,N,"pp_id=p19. Script T3: tâm box trừ tâm điểm LiDAR (+0.702; +0.159) m, 265 điểm. Nghi E7. P1 đã soi CVAT. Chờ ghi kết quả quan sát."
+lo2,s01f44,p7,Car,2,P1,Y,,,box,N,"pp_id=p7. Script T3: tâm box trừ tâm điểm LiDAR (+0.857; +0.531) m, 94 điểm. Nghi E7. P1 đã soi CVAT. Chờ ghi kết quả quan sát."
+lo2,s04f12,p19,Car,2,P1,Y,,,box,N,"pp_id=p19. Script T3: tâm box trừ tâm điểm LiDAR (+0.675; +0.736) m, 1810 điểm. Nghi E7. P1 đã soi CVAT. Chờ ghi kết quả quan sát."
+lo1,s01f29,p19,Cyclist,2,P1,Y,,,box,N,"pp_id=147. Script T3: đáy box cao hơn mặt đất ước lượng +0.209 m, dưới ngưỡng E2. Mẫu gần trung vị của class. P1 đã soi CVAT. Chờ ghi kết quả quan sát."
+lo1,s05f39,p24,Cyclist,2,P1,Y,,,box,N,"pp_id=658. Script T3: đáy box cao hơn mặt đất ước lượng +0.416 m, có cờ E2. P1 đã soi CVAT. Chờ ghi kết quả quan sát."
+lo1,s01f59,p17,Pedestrian,2,P1,Y,,,box,N,"pp_id=430. Script T3: đáy box cao hơn mặt đất ước lượng +0.414 m, có cờ E2 và E3. Ưu tiên soi Side để xác minh E2. P1 đã soi CVAT. Chờ ghi kết quả quan sát."
+lo3,s03f45,72,Pedestrian,,P2,Y,,,,,đúng lỗi L-Z
+lo3,s05f24,162,Pedestrian,,P2,Y,,,,,đúng lỗi L-Z
+lo3,s05f24,179,Cyclist,,P2,Y,,,,,không có lỗi L-Z
+lo3,s03f14,43,Car,,P2,Y,,,,,đúng lỗi L-Z
+lo4,s02f06,29,Cyclist,,P2,Y,,,,,đúng lỗi L-Z
+lo4,s03f52,91,Cyclist,,P2,Y,,,,,đúng lỗi L-Z
+lo4,s03f52,75,Car,,P2,Y,,,,,không có lỗi L-Z
+lo4,s04f07,106,Car,,P2,Y,,,,,đúng lỗi L-Z
+lo4,s02f27,p19,Car,2,P3,Y,,,box,N,"pp_id=959. Soi bản pre-label gốc trên CVAT máy Thủy. Chưa thấy xe, chưa xác minh được lỗi."
+lo5,s01f18,p21,Pedestrian,2,P4,Y,E6,chinh,box,Y,"E3 kích thước; đối chiếu LiDAR và ảnh cam01/cam07, box rơi vào bụi cây, không thấy người tương ứng; xóa box"
+lo5,s02f33,p4,Pedestrian,2,P4,Y,E6,chinh,box,Y,"E3 kích thước; đối chiếu LiDAR và ảnh cam05/cam09, không thấy người tương ứng; xóa box"
+lo5,s05f19,p7,Pedestrian,2,P4,Y,E6,chinh,box,Y,"E3 kích thước; đối chiếu LiDAR và ảnh cam05, box rơi vào bụi cây, không thấy người tương ứng; xóa box"
+lo5,s02f33,p13,Car,2,P4,Y,,,box,N,"Cờ E2 sơ bộ; xem BEV/side từ LiDAR; chưa đủ căn cứ xác nhận lệch Z, không sửa"
+lo5,s02f33,p22,Cyclist,2,P4,Y,,,box,N,"Cờ E2 sơ bộ; xem BEV/side từ LiDAR; chưa đủ căn cứ xác nhận lệch Z, không sửa"
+lo5,s05f19,p32,Car,2,P4,Y,,,box,N,"Cờ E2 sơ bộ; xem BEV/side từ LiDAR; chưa đủ căn cứ xác nhận lệch Z, không sửa"
+lo3,s03f45,p23,Pedestrian,3,P4,Y,,,box,N,"E3 candidate; base-ground +0.097 m, không ủng hộ cảnh báo L-Z; cần ảnh CVAT để chốt kích thước"
+lo3,s01f33,p4,Car,3,P4,Y,,,box,N,E2 candidate; ground ring có thể sai ở frame dày; không chỉnh theo một phép đo
+lo4,s02f27,p19,Car,3,P4,Y,,,box,N,"E3; kích thước dưới dải Car, base-ground -0.254 m; task chưa có bản sửa để xác minh"
+lo4,s03f52,p13,Car,3,P4,Y,,,box,N,"E3; kích thước dưới dải Car, base-ground -0.237 m; task chưa có bản sửa để xác minh"
+lo4,s04f07,p2,Car,3,P4,Y,,,box,N,"E3; kích thước dưới dải Car, base-ground +0.054 m; task chưa có bản sửa để xác minh"

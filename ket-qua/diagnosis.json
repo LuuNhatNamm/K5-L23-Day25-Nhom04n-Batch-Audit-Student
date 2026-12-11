@@ -1,0 +1,77 @@
+{
+  "group": "04n",
+  "lots": {
+    "lo1": {
+      "flag": true,
+      "type": "L-OTHER",
+      "scope": "E6 · nhiều class",
+      "fix": {},
+      "evidence": "QC: E6 7/10; cùng hiện tượng box ma xuất hiện ở nhiều lô dùng chung model. H1 Car không cho thấy lệch đáy cấp lô. Release theo quy tắc lỗi chung của model.",
+      "verdict": "Release",
+      "root_cause": "model",
+      "opened": 10,
+      "final_file": ""
+    },
+    "lo2": {
+      "flag": true,
+      "type": "L-XY",
+      "scope": "Car",
+      "fix": {},
+      "evidence": "T3 H3: độ lớn lệch tâm trung vị 0.465 m trên 61 Car, chênh 0.362 m so với đối chiếu. QC có E3 2/9 và E4 2/9, không lặp quá 30%. Cùng lệch L-XY xuất hiện ở lo6 dùng cùng model; Release theo quy tắc lỗi chung của model.",
+      "verdict": "Release",
+      "root_cause": "model",
+      "opened": 9,
+      "final_file": ""
+    },
+    "lo3": {
+      "flag": true,
+      "type": "L-OTHER",
+      "scope": "E6 · nhiều class",
+      "fix": {},
+      "evidence": "QC: E6 5/11, cùng hiện tượng box ma xuất hiện ở nhiều lô dùng chung model. H1 Car base-ground trung vị +0.049 m (n=130), dưới 0.30 m; L-Z cấp lô bị bác bỏ. Release theo quy tắc lỗi chung của model.",
+      "verdict": "Release",
+      "root_cause": "model",
+      "opened": 11,
+      "final_file": ""
+    },
+    "lo4": {
+      "flag": true,
+      "type": "L-SIZE",
+      "scope": "Car",
+      "fix": {},
+      "evidence": "135/135 Car gốc ngoài Bảng 4.3, median 3.54×1.49×1.27 m; chưa có bản sửa từ vòng 2. QC 11 box thấy E6 9/11 và Car còn kích thước thấp. Lỗi L-SIZE riêng lô vẫn tồn tại.",
+      "verdict": "Rework",
+      "root_cause": "model",
+      "opened": 11,
+      "final_file": ""
+    },
+    "lo5": {
+      "flag": true,
+      "type": "L-OTHER",
+      "scope": "E6 · nhiều class",
+      "fix": {
+        "drop": [
+          "s01f18:p21",
+          "s02f33:p4",
+          "s05f19:p7"
+        ]
+      },
+      "evidence": "Đã xóa 3 Pedestrian không có người tương ứng. QC sau sửa: E6 3/9, cùng hiện tượng box ma xuất hiện ở các lô khác dùng chung model; không có lỗi cấp lô L-Z/L-SIZE. Release theo quy tắc lỗi chung của model.",
+      "verdict": "Release",
+      "root_cause": "model",
+      "opened": 9,
+      "final_file": "lo5_fixed.json"
+    },
+    "lo6": {
+      "flag": true,
+      "type": "L-Z",
+      "scope": "Car",
+      "fix": {},
+      "evidence": "H1 Car base-ground trung vị +0.518 m (n=117), so với các lô đối chiếu +0.049 đến +0.143 m. QC: E2 6/10; lỗi cao đáy lặp lại và chưa có bản sửa.",
+      "verdict": "Rework",
+      "root_cause": "model",
+      "opened": 10,
+      "final_file": ""
+    }
+  }
+}
