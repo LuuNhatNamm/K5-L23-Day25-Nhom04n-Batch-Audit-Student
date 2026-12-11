@@ -1,0 +1,7 @@
+lot,frame,box_id,class,pass,reviewer,opened,code,level,scope,fixed,note
+lo2,s02f22,p19,Car,2,P1,Y,,,box,N,"pp_id=p19. Script T3: tâm box trừ tâm điểm LiDAR (+0.702; +0.159) m, 265 điểm. Nghi E7. P1 đã soi CVAT. Chờ ghi kết quả quan sát."
+lo2,s01f44,p7,Car,2,P1,Y,,,box,N,"pp_id=p7. Script T3: tâm box trừ tâm điểm LiDAR (+0.857; +0.531) m, 94 điểm. Nghi E7. P1 đã soi CVAT. Chờ ghi kết quả quan sát."
+lo2,s04f12,p19,Car,2,P1,Y,,,box,N,"pp_id=p19. Script T3: tâm box trừ tâm điểm LiDAR (+0.675; +0.736) m, 1810 điểm. Nghi E7. P1 đã soi CVAT. Chờ ghi kết quả quan sát."
+lo1,s01f29,p19,Cyclist,2,P1,Y,,,box,N,"pp_id=147. Script T3: đáy box cao hơn mặt đất ước lượng +0.209 m, dưới ngưỡng E2. Mẫu gần trung vị của class. P1 đã soi CVAT. Chờ ghi kết quả quan sát."
+lo1,s05f39,p24,Cyclist,2,P1,Y,,,box,N,"pp_id=658. Script T3: đáy box cao hơn mặt đất ước lượng +0.416 m, có cờ E2. P1 đã soi CVAT. Chờ ghi kết quả quan sát."
+lo1,s01f59,p17,Pedestrian,2,P1,Y,,,box,N,"pp_id=430. Script T3: đáy box cao hơn mặt đất ước lượng +0.414 m, có cờ E2 và E3. Ưu tiên soi Side để xác minh E2. P1 đã soi CVAT. Chờ ghi kết quả quan sát."
