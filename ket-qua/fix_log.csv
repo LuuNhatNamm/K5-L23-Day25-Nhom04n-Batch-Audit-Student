@@ -1,0 +1,2 @@
+lot,scope,class,param,value,reason,n_boxes,before,after,rechecked
+lo5,box,Pedestrian,drop,"s01f18:p21; s02f33:p4; s05f19:p7","Ba box E3 được đối chiếu LiDAR và camera, không thấy người tương ứng (E6)",3,"10 Pedestrian; 3 E3","7 Pedestrian; 0 E3","batch_checks.py với --fixed ket-qua; xem lại các box E3 đã xóa"

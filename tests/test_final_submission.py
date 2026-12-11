@@ -73,6 +73,22 @@ class FinalSubmissionTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "102"):
             check_member_reports(self.root, {"report/team/101_An.md"})
 
+    def test_k5_student_id_is_valid_in_roster_and_final_additions(self):
+        (self.root / "TEAM.md").write_text(
+            "## Thành viên\n\n| MSSV | Họ và tên | Mã vai | Phần việc |\n"
+            "| --- | --- | --- | --- |\n| 2A202600001 | An | P1 | QC |\n", encoding="utf-8")
+        self.git("add", "TEAM.md")
+        self.git("-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "-qm", "lock")
+        self.git("tag", "lock-d25")
+        report = "report/team/2A202600001_An.md"
+        (self.root / report).parent.mkdir(parents=True)
+        (self.root / report).write_text("report", encoding="utf-8")
+        self.git("add", report)
+        tree = self.git("write-tree").stdout.decode().strip()
+        from labkit.git_gate import check_after_lock, check_member_reports
+        check_member_reports(self.root, {report})
+        check_after_lock(self.root, tree, staged=True)
+
     def test_all_available_boxes_can_lock_a_sparse_lot_on_hold(self):
         ket, data = self.root / "ket-qua", self.root / "data"
         ket.mkdir()

@@ -6,8 +6,11 @@ import subprocess
 
 LOCK_TAG = "lock-d25"
 FINAL_TAG = "submit-d25"
+# K5 uses IDs such as 2A202603243 alongside numeric IDs in the starter examples.
+STUDENT_ID = r"(?:[0-9]+[A-Za-z])?[0-9]+"
+MEMBER_REPORT = re.compile(rf"report/team/({STUDENT_ID})_[^\s/]+\.md")
 FINAL_ADDITIONS = re.compile(
-    r"ket-qua/(?:present\.pdf|verdict_revised\.json)|report/team/(?:group_report|[0-9]+_[^\s/]+)\.md"
+    r"ket-qua/(?:present\.pdf|verdict_revised\.json)|report/team/group_report\.md"
 )
 
 
@@ -29,12 +32,10 @@ def check_after_lock(repo, final_ref, *, staged=False):
     result = git(repo, "diff", "--no-renames", "--name-only", "-z", lock, final_ref)
     if result.returncode:
         raise ValueError("không so được commit nộp cuối với tag khóa")
-    changed = [name for name in result.stdout.split("\0") if name and not FINAL_ADDITIONS.fullmatch(name)]
+    changed = [name for name in result.stdout.split("\0")
+               if name and not (FINAL_ADDITIONS.fullmatch(name) or MEMBER_REPORT.fullmatch(name))]
     if changed:
         raise ValueError("tệp đã khóa bị đổi: " + ", ".join(changed))
-
-MEMBER_REPORT = re.compile(r"report/team/([0-9]+)_[^\s/]+\.md")
-
 
 def team_members(repo):
     """Read MSSVs from the roster table in TEAM.md."""
@@ -53,7 +54,7 @@ def team_members(repo):
                 continue
             if not any(cells):
                 continue
-            if len(cells) != 4 or not re.fullmatch(r"[0-9]+", cells[0]) or not all(cells):
+            if len(cells) != 4 or not re.fullmatch(STUDENT_ID, cells[0]) or not all(cells):
                 raise ValueError("TEAM.md: điền MSSV, họ và tên, mã vai và phần việc cho mỗi thành viên")
             rows.append(cells[0])
     if not rows:

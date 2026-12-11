@@ -112,10 +112,10 @@
   <header class="hero">
     <div class="wrap">
       <p class="context">K5-L23 · NHÓM 04n · DAY 25</p>
-      <h1>Kiểm định 6 lô pre-label</h1>
-      <p class="intro">Chọn tên của bạn để xem việc cần làm, lô phụ trách và người nhận bàn giao. Nhóm dùng chung 40 lượt soi trước QC và ra quyết định cho từng lô dựa trên bản cuối.</p>
+      <h1>Luồng làm bài Day 25</h1>
+      <p class="intro">Hồ sơ T1 đến T6 đã được gom. Xem kết quả QC và quyết định cho từng lô trước khi khóa bài.</p>
       <ul class="deadlines" role="list" aria-label="Ba mốc Git của nhóm">
-        <li><strong><time datetime="15:00">Trước 15:00</time></strong><a href="#p1">Push kế hoạch kiểm định</a></li>
+        <li><strong><time datetime="15:00">Trước 15:00</time></strong><a href="#t1-t2">Kế hoạch T2 đã push</a></li>
         <li><strong><time datetime="17:25">17:25</time></strong><a href="#khoa-bai">Push <code>lock-d25</code></a></li>
         <li><strong>Sau phản biện</strong><a href="#nop-cuoi">Push <code>submit-d25</code> và nộp LMS</a></li>
       </ul>
@@ -124,14 +124,30 @@
 
   <main class="wrap" id="noi-dung" tabindex="-1">
     <nav class="quick-links" aria-label="Mục lục">
+      <a href="#quy-trinh">Luồng công việc</a>
       <a href="#thanh-vien">Thành viên</a>
       <a href="#ban-giao">Bàn giao lô</a>
-      <a href="#quy-trinh">Quy trình chung</a>
       <a href="#nop-bai">Khóa và nộp bài</a>
     </nav>
 
+    <section id="quy-trinh">
+      <h2>Luồng công việc chung</h2>
+      <div class="note" id="buoc-hien-tai">
+        <p><strong>Trước khi khóa.</strong> Soát <a href="../../ket-qua/decision.md">quyết định 6 lô</a> và <a href="../../ket-qua/qc.csv">60 box QC</a>. <code>lo5</code> dùng bản đã sửa và xác minh. <code>lo6</code> giữ Rework theo quyết định của nhóm.</p>
+      </div>
+      <ol class="workflow">
+        <li id="t1-t2"><strong>T1–T2 · Đã xong.</strong> Nam rà job 78 trên frame <code>s03f55</code>, lưu bản mốc 10 box và bản rà toàn frame. Kết quả T1 dùng chung cho cả nhóm. Kế hoạch T2 đã push, dùng làm mốc cho các ngưỡng và ngân sách. <a href="../../ket-qua/prelabel_report.md">Báo cáo T1</a> · <a href="../../ket-qua/audit_plan.md">Kế hoạch T2</a></li>
+        <li><strong>T3 · Đức làm script.</strong> Hoàn thiện <code>src/batch_checks.py</code> theo kế hoạch, gồm kiểm kích thước, độ cao đáy, lệch tâm XY và dấu hiệu ngược hướng. Chạy đủ 6 lô rồi bàn giao <code>batch_report.json</code>, <code>script_note.md</code> và <code>flags.csv</code> nếu xuất. Bản chạy starter là số liệu sơ bộ cho vòng đọc.</li>
+        <li><strong>T4 · Đọc, soi và xác minh.</strong> Cả nhóm làm theo <a href="#ban-giao">bảng bàn giao bên dưới</a>. Thủy gom <code>audit_log.csv</code> và <code>fix_log.csv</code>. Đức nhận các <code>lo&lt;n&gt;_fixed.json</code> đã xác minh và xuất <code>batch_report_sau_sua.json</code>.</li>
+        <li><strong>T5 · Thủy viết báo cáo lỗi.</strong> Dùng kết quả T1, nhật ký T4 và báo cáo sau sửa để hoàn thành <code>model_defect_report.md</code> cùng ít nhất 3 phiếu lỗi. Báo cáo đối chiếu ít nhất 2 điểm yếu của nhóm ở Day 24.</li>
+        <li><strong>T6 · Quang điều phối QC, Nam khóa bài.</strong> Quang rút mẫu từ bản cuối với seed <code>04n</code>. Người giữ task QC các lô trên máy mình theo danh sách Quang chia. Tổng yêu cầu là 60 box hợp lệ trong 50 m, tối thiểu 8 mỗi lô nếu đủ. Quang giao <code>qc.csv</code>, <code>decision.md</code> và <code>diagnosis.json</code> để Nam soát. Với lô dưới 8 box đủ điều kiện, xem hết, chọn Hold và ghi <code>qc_shortfall</code>. Hold và Rework cần <code>root_cause</code> hợp lệ.</li>
+        <li><strong>T7–T8 · Phản biện và nộp.</strong> Cả nhóm đối chiếu đáp án. Nam tổng hợp slide và hồ sơ, rồi push <code>submit-d25</code>. Mỗi người nộp URL fork trên LMS. <a href="#nop-bai">Các bước khóa và nộp</a></li>
+      </ol>
+    </section>
+
     <section id="thanh-vien">
-      <h2>Việc của từng thành viên</h2>
+      <h2>Đầu mối của từng phần</h2>
+      <p class="lead">Các vai bên dưới dùng chung <a href="#quy-trinh">luồng công việc</a> và <a href="#ban-giao">bảng T4</a>. Phần rà T1 đã hoàn thành bởi Nam.</p>
       <nav class="people" aria-label="Đi đến phần việc cá nhân">
         <a class="person-link" href="#p1"><span class="role">P1</span><strong>Lưu Nhật Nam</strong><span>Điều phối và nộp bài</span></a>
         <a class="person-link" href="#p2"><span class="role">P2</span><strong>Lê Hoàng Đức</strong><span>Script và máy chung</span></a>
@@ -145,13 +161,9 @@
             <h3><span class="role">P1</span> Lưu Nhật Nam</h3>
             <p>2A202603243 · Điều phối · Máy giữ <code>lo1</code>, <code>lo2</code></p>
           </header>
-          <ol class="steps" role="list">
-            <li><strong>14:00–14:40 · Chuẩn bị và T1</strong> Chọn frame Day 24 cùng bản v1 do Coach chỉ định, lưu CSV vào <code>local/day24_v1.csv</code>. Điều phối task một frame, gom kết quả ba phép so sánh và viết <code>prelabel_report.md</code>.</li>
-            <li><strong>14:40–15:00 · T2</strong> Nhận số lượng từ Đức, thống nhất ít nhất 3 giả thuyết, ngưỡng, cách chọn box và giới hạn từng lô. Soát <code>audit_plan.md</code>, chạy checkpoint <code>plan</code> và push trước 15:00.</li>
-            <li><strong>15:00–16:45 · T3 và T4</strong> Đối chiếu ngưỡng với Bảng 4.3. Vòng 1 đọc báo cáo <code>lo1</code>, <code>lo2</code> rồi giao Đức. Vòng 2 nhận <code>lo6</code> từ Quang, soi và sửa nếu có bằng chứng, giao Đức xác minh. Vòng 3 nhận bản <code>lo5</code> từ Quang để xác minh.</li>
-            <li><strong>16:45–17:25 · T5 và T6</strong> Gửi Thủy bằng chứng Day 24. QC <code>lo1</code>, <code>lo2</code> theo mẫu Quang chia, soát kết luận và nguyên nhân gốc của 6 lô. Khóa bài và push <code>lock-d25</code> lúc 17:25.</li>
-            <li><strong>17:25 trở đi · T7 và T8</strong> Tổng hợp slide 1 và 5, điều phối trình bày. Gom PDF, báo cáo nhóm và bốn báo cáo cá nhân, rồi kiểm tra và push <code>submit-d25</code>.</li>
-          </ol>
+          <ul class="steps" role="list">
+            <li><strong>Điều phối và nộp bài.</strong> Gửi Đức số liệu đọc vòng 1 của <code>lo1</code>, <code>lo2</code>. Thực hiện lượt của mình theo bảng T4, soát QC và chốt hồ sơ Git.</li>
+          </ul>
           <footer><p>Báo cáo cá nhân <code>2A202603243_LuuNhatNam.md</code></p><a class="back-link" href="#thanh-vien">Về danh sách thành viên</a></footer>
         </article>
 
@@ -160,13 +172,9 @@
             <h3><span class="role">P2</span> Lê Hoàng Đức</h3>
             <p>2A202603334 · Script · Máy giữ <code>lo3</code>, <code>lo4</code> và dữ liệu đủ 6 lô</p>
           </header>
-          <ol class="steps" role="list">
-            <li><strong>14:00–14:40 · Chuẩn bị và T1</strong> Kiểm đủ dữ liệu trên máy chung. Chạy <code>pp_prelabel.py</code> ở repo Day 14 cho frame đã chọn. Chép kết quả vào <code>local/t1_pp.json</code> trong repo Day 25, đưa vào task T1 trên máy chung và xuất <code>local/t1_pre.csv</code>.</li>
-            <li><strong>14:40–15:00 · T2</strong> Chạy <code>python check_setup.py --data data --counts</code>. Gửi Nam số box theo class và danh sách frame để lên kế hoạch.</li>
-            <li><strong>15:00–15:50 · T3</strong> Bổ sung <code>src/batch_checks.py</code> và chạy đủ 6 lô. Xuất <code>batch_report.json</code> và <code>flags.csv</code>. Phối hợp Quang ghi cảnh báo nhầm và điểm script bỏ sót vào <code>script_note.md</code>.</li>
-            <li><strong>15:50–16:45 · T4</strong> Vòng 1 đọc <code>lo3</code>, <code>lo4</code> rồi giao Thủy. Vòng 2 nhận <code>lo1</code>, <code>lo2</code> từ Nam, soi và sửa nếu đủ bằng chứng, giao Thủy xác minh. Vòng 3 xác minh <code>lo6</code> từ Nam. Gom các bản cuối và xuất <code>batch_report_sau_sua.json</code> trước 16:45.</li>
-            <li><strong>16:45 trở đi · T5–T8</strong> Gửi Thủy số đo và đường dẫn bằng chứng. Bàn giao bộ JSON cuối cho Quang, QC <code>lo3</code>, <code>lo4</code> theo mẫu, làm slide 3 về cảnh báo đúng, nhầm và bỏ sót.</li>
-          </ol>
+          <ul class="steps" role="list">
+            <li><strong>Chủ trì T3 và gom bản cuối T4.</strong> Giao báo cáo 6 lô cho nhóm. Khi các lô qua vòng xác minh, chạy lại script và giao bộ JSON cuối cho Quang.</li>
+          </ul>
           <footer><p>Báo cáo cá nhân <code>2A202603334_LeHoangDuc.md</code></p><a class="back-link" href="#thanh-vien">Về danh sách thành viên</a></footer>
         </article>
 
@@ -175,13 +183,9 @@
             <h3><span class="role">P3</span> Trần Hữu Thủy</h3>
             <p>2A202604042 · Nhật ký và lỗi model · Máy giữ <code>lo5</code></p>
           </header>
-          <ol class="steps" role="list">
-            <li><strong>14:00–14:40 · Chuẩn bị và T1</strong> Kiểm task <code>lo5</code>. Trong task T1, xử lý 10 box đầu theo <code>pp_id</code>, ghi giữ, sửa, xóa và vật bị bỏ sót. Lưu job, gửi ID cho Quang và bằng chứng cho Nam.</li>
-            <li><strong>14:40–15:50 · T2 và T3</strong> Báo số lượt đã dùng ở T1 nếu có trên 6 lô. Chuẩn bị mẫu <code>audit_log.csv</code>, <code>fix_log.csv</code>, thống nhất cách mỗi người chuyển dòng log về một bản chung trước 16:45.</li>
-            <li><strong>15:50–16:45 · T4</strong> Vòng 1 đọc <code>lo5</code> rồi giao Quang. Vòng 2 nhận <code>lo3</code>, <code>lo4</code> từ Đức, soi và sửa nếu đủ bằng chứng, giao Quang xác minh. Vòng 3 xác minh <code>lo1</code>, <code>lo2</code> từ Đức. Gộp nhật ký, đếm <code>opened=Y</code> và báo số còn lại khi đổi vòng.</li>
-            <li><strong>16:45–17:10 · T5</strong> Viết <code>model_defect_report.md</code> với bảng class × khoảng cách × lô và ít nhất 2 đối chiếu Day 24. Gom ít nhất 3 phiếu <code>tickets/TK-*.md</code>, mỗi phiếu có số đo và ví dụ frame/box cụ thể.</li>
-            <li><strong>17:10 trở đi · T6–T8</strong> QC <code>lo5</code> theo mẫu Quang chia. Làm slide 2 về ngân sách thực dùng và chuẩn bị số từ nhật ký để trả lời phản biện.</li>
-          </ol>
+          <ul class="steps" role="list">
+            <li><strong>Chủ trì nhật ký T4 và báo cáo T5.</strong> Gộp lượt soi, phép sửa và số lượt còn lại. Dùng kết quả T1 của Nam và bằng chứng T4 để viết báo cáo và phiếu lỗi.</li>
+          </ul>
           <footer><p>Báo cáo cá nhân <code>2A202604042_TranHuuThuy.md</code></p><a class="back-link" href="#thanh-vien">Về danh sách thành viên</a></footer>
         </article>
 
@@ -190,13 +194,9 @@
             <h3><span class="role">P4</span> Nguyễn Mạnh Quang</h3>
             <p>2A202603241 · QC và quyết định · Máy giữ <code>lo6</code></p>
           </header>
-          <ol class="steps" role="list">
-            <li><strong>14:00–14:40 · Chuẩn bị và T1</strong> Kiểm task <code>lo6</code>. Xuất job T1 ra <code>local/t1_final.csv</code>. Chạy ba phép <code>cost</code> giữa pre-label, bản đã sửa và CSV v1, chạy <code>checks.py</code> của Day 24 trên <code>t1_pre.csv</code> rồi gửi số và lỗi cho Nam.</li>
-            <li><strong>14:40–15:50 · T2 và T3</strong> Giúp Nam viết điều kiện bác bỏ giả thuyết. Kiểm kết quả script ở cấp class/lô với Đức, chuẩn bị quy trình đối chiếu <code>frame</code>, <code>box_id</code> và <code>pp_id</code> khi QC.</li>
-            <li><strong>15:50–16:45 · T4</strong> Vòng 1 đọc <code>lo6</code> rồi giao Nam. Vòng 2 nhận <code>lo5</code> từ Thủy, soi và sửa nếu đủ bằng chứng, giao Nam xác minh. Vòng 3 xác minh <code>lo3</code>, <code>lo4</code> từ Thủy.</li>
-            <li><strong>16:45–17:25 · T5 và T6</strong> Gửi Thủy bằng chứng, chuẩn bị rút mẫu. Khi Đức chốt bản cuối, rút QC bằng seed <code>04n</code>, chia theo máy giữ task và tự QC <code>lo6</code>. Gộp <code>qc.csv</code>, chạy <code>summary</code>, soạn <code>decision.md</code> và <code>diagnosis.json</code>, trình Nam soát trước khi khóa.</li>
-            <li><strong>17:25 trở đi · T7 và T8</strong> Làm slide 4 về quyết định, nguyên nhân gốc và điều bỏ sót. Nếu nhóm đổi phán quyết, ghi bằng chứng và nguyên nhân gốc phù hợp vào <code>verdict_revised.json</code>.</li>
-          </ol>
+          <ul class="steps" role="list">
+            <li><strong>Chủ trì QC và dự thảo quyết định T6.</strong> Rút mẫu sau khi Đức giao bản cuối, chia theo máy giữ task, gộp kết quả rồi gửi Nam soát trước khi khóa.</li>
+          </ul>
           <footer><p>Báo cáo cá nhân <code>2A202603241_NguyenManhQuang.md</code></p><a class="back-link" href="#thanh-vien">Về danh sách thành viên</a></footer>
         </article>
       </div>
@@ -208,7 +208,7 @@
       <div class="table-scroll" role="region" aria-labelledby="lich-luan-chuyen" tabindex="0">
         <table>
           <caption id="lich-luan-chuyen">Luân chuyển theo nhóm 4 người trong guideline</caption>
-          <thead><tr><th scope="col">Lô</th><th scope="col">Máy giữ task</th><th scope="col">15:50–16:00<br>Đọc cảnh báo</th><th scope="col">16:00–16:25<br>Soi và sửa</th><th scope="col">16:25–16:45<br>Xác minh</th></tr></thead>
+          <thead><tr><th scope="col">Lô</th><th scope="col">Máy giữ task</th><th scope="col">Vòng 1<br>Đọc cảnh báo</th><th scope="col">Vòng 2<br>Soi và sửa</th><th scope="col">Vòng 3<br>Xác minh</th></tr></thead>
           <tbody>
             <tr><th scope="row"><code>lo1</code>, <code>lo2</code></th><td>Nam</td><td>P1 · Nam</td><td>P2 · Đức</td><td>P3 · Thủy</td></tr>
             <tr><th scope="row"><code>lo3</code>, <code>lo4</code></th><td>Đức</td><td>P2 · Đức</td><td>P3 · Thủy</td><td>P4 · Quang</td></tr>
@@ -223,19 +223,13 @@
         <li><strong>Vòng 3.</strong> Với lô đã sửa, mở ít nhất 2 box khác để xác minh. Ghi bằng chứng giữ hoặc hoàn tác, chuyển phiên bản cuối về máy Đức. Nếu sửa làm xấu hơn, hoàn tác trước khi rút QC.</li>
       </ol>
       <aside class="note" aria-label="Ngân sách soi box">
-        <p><strong>Dự toán T2.</strong> Mỗi lô dành tối đa 4 lượt cho vòng 2 và 2 lượt cho vòng 3, cộng 4 lượt dự phòng chung, tổng 40. Đây là mức dự trù để Nam chốt trong <code>audit_plan.md</code>. Nếu đã soi box thuộc 6 lô ở T1, trừ các lượt đó vào dự toán trước khi chốt.</p>
+        <p><strong>Ngân sách theo T2.</strong> Mỗi lô dự trù 4 lượt ở vòng 2 và 2 lượt ở vòng 3, cộng 4 lượt dự phòng chung, tổng 40. Xem phân bổ đã push trong <a href="../../ket-qua/audit_plan.md">kế hoạch T2</a>.</p>
         <p>Ghi một dòng <code>opened=Y</code> với mã vai cho mỗi lần mở. Lượt xác minh T4 tính vào 40. Script và QC T6 có cách đếm riêng. Sau 15:00, mọi thay đổi kế hoạch cần ghi giờ và lý do.</p>
       </aside>
     </section>
 
-    <section id="quy-trinh">
-      <h2>Quy trình chung trên máy lab</h2>
-      <ol class="workflow">
-        <li><strong>Trước 14:10.</strong> Dùng fork public của nhóm, cài môi trường và mở CVAT local. Tải <code>d25-lots.enc</code>, mở gói khi Coach công bố mật khẩu. Kiểm đủ 6 lô trên máy Đức. Tạo task có pre-label theo phân công máy và ghi lại ID task/job để bàn giao. Xem <a href="../../README.md">hướng dẫn chuẩn bị</a>.</li>
-        <li><strong>T1 và T3.</strong> T1 dùng một frame Day 24 và CSV v1 do Coach chỉ định. Ba phép <code>cost</code> lần lượt so pre-label với bản CVAT đã sửa, pre-label với v1, và bản CVAT đã sửa với v1. T3 đo theo class và lô về kích thước, đáy box, mặt đất, lệch tâm LiDAR, dấu hiệu Cyclist quay ngược và tỷ lệ mã E. Xác nhận dấu hiệu yaw bằng ít nhất 2 lượt xem camera trong T4.</li>
-        <li><strong>T6.</strong> Rút mẫu từ JSON cuối với seed <code>04n</code>. Xem ít nhất 60 box hợp lệ, tối thiểu 8 mỗi lô nếu đủ, trong bán kính ngang 50 m. Tra <code>frame</code> và vị trí <code>box_id</code> trong JSON để lấy <code>pp_id</code> rồi tìm trên đúng task CVAT chứa bản cuối. Với bản sửa bằng script, chuẩn bị task xem bản sửa từ cùng <code>cvat.zip</code> từ T4 hoặc T5. Điền mã reviewer cho mỗi dòng, ghi <code>OK</code> và để trống mức lỗi nếu box đúng, hoặc ghi E1–E8 và mức tương ứng nếu sai. Giữ <code>lot_sha256</code> do script ghi. Nếu bản cuối đổi sau khi rút, rút lại và QC lại.</li>
-        <li><strong>Quyết định cho 6 lô.</strong> Chọn Release khi lô dùng được, Hold khi bằng chứng chưa đủ, Rework khi lỗi cả lô vẫn còn. Lỗi lẻ và độ lệch tương tự trên các lô cùng model được đưa vào báo cáo lỗi model theo guideline. Trong <code>diagnosis.json</code>, điền đúng tên <code>lo&lt;n&gt;_fixed.json</code> vào <code>final_file</code> nếu có sửa, hoặc để chuỗi rỗng nếu dùng bản gốc. Với lô dưới 8 box đủ điều kiện, QC toàn bộ, ghi <code>qc_shortfall</code> và giữ Hold đến lúc nộp. Nếu tổng dưới 60, xem hết và ghi số thực tế vào <code>decision.md</code>. Hold và Rework cần <code>root_cause</code> hợp lệ.</li>
-      </ol>
+    <section id="lenh">
+      <h2>Lệnh và biểu mẫu</h2>
       <details>
         <summary>Lệnh chuẩn bị CVAT và chạy kiểm định</summary>
         <div class="commands">
@@ -258,13 +252,12 @@ python scripts/qc_sample.py summary ket-qua/qc.csv --data data --fixed ket-qua</
     <section id="nop-bai">
       <h2>Khóa bài, phản biện và nộp</h2>
       <ol class="workflow">
-        <li><strong>Trước 15:00.</strong> Nam chạy checkpoint <code>plan</code>, commit và push <code>ket-qua/audit_plan.md</code>. Kiểm bản kế hoạch đã hiện trên fork.</li>
         <li id="khoa-bai"><strong>17:25.</strong> Quang bàn giao QC và chẩn đoán ban đầu. Nam stage <code>TEAM.md</code>, <code>src</code>, <code>ket-qua</code>, chạy checkpoint <code>lock</code> rồi commit, tag và push <code>lock-d25</code> theo <a href="../../SUBMISSION.md">quy định nộp bài</a>.</li>
         <li><strong>17:25–18:00.</strong> Cả nhóm đối chiếu đáp án, thêm điều bỏ sót vào slide 4 và chuẩn bị trình bày 3 phút, trả lời chất vấn 4 phút theo lịch Coach. Ghi phán quyết thay đổi và bằng chứng trong <code>verdict_revised.json</code> nếu có.</li>
         <li id="nop-cuoi"><strong>Sau phản biện.</strong> Gửi Nam PDF 5 slide và báo cáo của từng người trong <code>report/team/</code>, mỗi báo cáo có 3 câu exit ticket. Nam hoàn tất <code>group_report.md</code>, chạy checkpoint <code>submit</code> sau khi stage rồi push <code>submit-d25</code>. Mỗi người tự nộp URL fork trên LMS. Hạn mặc định của ca chiều là 11:59 GMT+7 ngày hôm sau, theo thông báo của Coach nếu có thay đổi.</li>
       </ol>
       <div class="note">
-        <p><strong>Mỗi người ghi trong lúc làm.</strong> Điền dòng T1 và các lô qua ba vòng trong phiếu cá nhân trước T7. Ghi một thay đổi nhận định sau khi soi để Quang gom vào slide 4. Sau T7, tự đối chiếu và viết đủ ba câu exit ticket.</p>
+        <p><strong>Mỗi người ghi trong lúc làm.</strong> Trong phiếu cá nhân, ghi nhận xét về kết quả T1 chung và các lô mình phụ trách qua ba vòng trước T7. Ghi một thay đổi nhận định sau khi soi để Quang gom vào slide 4. Sau T7, tự đối chiếu và viết đủ ba câu exit ticket.</p>
         <p>Fork public chỉ chứa code, văn bản và số liệu nhãn. Giữ dữ liệu VF, ảnh camera, ảnh CVAT/BEV, gói dữ liệu và mật khẩu trên máy. PDF chỉ dùng bảng, biểu đồ và sơ đồ.</p>
       </div>
     </section>

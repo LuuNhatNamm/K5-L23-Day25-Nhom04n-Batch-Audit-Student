@@ -1,0 +1,61 @@
+lot,frame,box_id,class,lot_sha256,reviewer,code,level,note
+lo1,s01f29,p4,Car,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,P4,E6,nang,Camera không thấy xe tại vị trí hộp; hộp gần như không có điểm LiDAR.
+lo1,s01f59,p6,Cyclist,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,P4,OK,,Đối chiếu camera và BEV/Side; không thấy lỗi đáng kể.
+lo1,s01f59,p32,Cyclist,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,P4,E6,nang,"Camera cho thấy bụi cây/lan can, không thấy Cyclist trong hộp."
+lo1,s03f21,p1,Car,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,P4,E2,chinh,"Có xe nhưng đáy hộp cao hơn mặt đất cục bộ khoảng 0,41 m."
+lo1,s03f21,p30,Pedestrian,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,P4,OK,,Đối chiếu camera và BEV/Side; không thấy lỗi đáng kể.
+lo1,s03f49,p5,Car,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,P4,E6,nang,"Camera thấy hàng cây, không thấy xe tương ứng trong hộp."
+lo1,s03f49,p33,Cyclist,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,P4,E6,nang,"Camera thấy bụi cây, không thấy Cyclist tương ứng."
+lo1,s05f39,p10,Car,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,P4,E6,nang,"Camera thấy bụi cây, không thấy xe tương ứng."
+lo1,s05f39,p35,Car,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,P4,E6,nang,"Camera thấy bụi cây, không thấy xe tương ứng."
+lo1,s05f39,p36,Cyclist,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,P4,E6,nang,"Hộp phủ lên cây; xe nhìn thấy nằm ngoài hộp, không thấy Cyclist tương ứng."
+lo2,s01f05,p4,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P4,E3,chinh,"Xe có thật nhưng hộp quá lớn, rộng 2,49 m và cao 2,58 m."
+lo2,s01f05,p10,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P4,OK,,Đối chiếu camera và BEV/Side; không thấy lỗi đáng kể.
+lo2,s01f05,p14,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P4,E3,chinh,"Xe có thật; chiều cao hộp 1,30 m thấp hơn khoảng Car tham chiếu."
+lo2,s01f05,p17,Pedestrian,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P4,E4,chinh,Hộp Pedestrian nằm trên phần đầu xe; không thấy người trong hộp.
+lo2,s01f05,p21,Pedestrian,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P4,OK,,Đối chiếu camera và BEV/Side; không thấy lỗi đáng kể.
+lo2,s01f44,p10,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P4,OK,,Đối chiếu camera và BEV/Side; không thấy lỗi đáng kể.
+lo2,s01f44,p11,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P4,OK,,Đối chiếu camera và BEV/Side; không thấy lỗi đáng kể.
+lo2,s01f44,p28,Pedestrian,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P4,E4,chinh,Hộp Pedestrian phủ lên xe hai bánh; class không khớp vật thể thấy được.
+lo2,s05f28,p3,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P4,OK,,Đối chiếu camera và BEV/Side; không thấy lỗi đáng kể.
+lo3,s01f33,p20,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P4,E6,nang,Camera không thấy Car tương ứng; hộp phủ qua lối đi và người đi bộ.
+lo3,s03f14,p6,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P4,OK,,Đối chiếu camera và BEV/Side; không thấy lỗi đáng kể.
+lo3,s03f14,p14,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P4,OK,,Đối chiếu camera và BEV/Side; không thấy lỗi đáng kể.
+lo3,s03f45,p2,Cyclist,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P4,OK,,Đối chiếu camera và BEV/Side; không thấy lỗi đáng kể.
+lo3,s03f45,p13,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P4,E6,nang,"Camera thấy cây/bụi, không thấy xe trong hộp."
+lo3,s03f45,p34,Cyclist,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P4,OK,,Đối chiếu camera và BEV/Side; không thấy lỗi đáng kể.
+lo3,s04f59,p1,Cyclist,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P4,E4,chinh,Có người trong hộp nhưng ảnh không cho thấy xe đạp/Cyclist.
+lo3,s05f12,p9,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P4,E6,nang,"Camera thấy bụi cây giữa các xe, không thấy xe trong hộp."
+lo3,s05f24,p1,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P4,E6,nang,"Camera cho thấy giá xe đạp, không thấy Car tương ứng."
+lo3,s05f24,p4,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P4,OK,,Đối chiếu camera và BEV/Side; không thấy lỗi đáng kể.
+lo3,s05f24,p12,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P4,E6,nang,"Camera cho thấy giá xe đạp, không thấy Car tương ứng."
+lo4,s02f06,p4,Car,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,P4,E6,nang,"Camera thấy xe đạp và bụi cây, không thấy Car trong hộp."
+lo4,s02f06,p7,Cyclist,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,P4,OK,,Đối chiếu camera và BEV/Side; không thấy lỗi đáng kể.
+lo4,s02f06,p8,Cyclist,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,P4,E6,nang,Camera không thấy Cyclist trong hộp; vùng chiếu là hàng rào/bụi cây.
+lo4,s02f06,p18,Car,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,P4,E6,nang,"Camera thấy hàng cây, không thấy Car tương ứng."
+lo4,s02f06,p25,Car,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,P4,E6,nang,"Camera thấy người đi bộ, không thấy Car tương ứng."
+lo4,s02f06,p33,Car,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,P4,E6,nang,Xe thấy được ở ngoài vùng hộp; vị trí hộp là bụi cây.
+lo4,s02f27,p11,Car,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,P4,E6,nang,"Camera thấy cột và cây, không thấy Car trong hộp."
+lo4,s02f27,p16,Cyclist,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,P4,E6,nang,Camera không thấy Cyclist trong vùng hộp trên đường.
+lo4,s03f52,p1,Car,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,P4,E3,chinh,"Có Car phía sau bụi cây; kích thước 3,86×1,45×1,23 m thấp hơn khoảng tham chiếu."
+lo4,s03f52,p9,Car,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,P4,E6,nang,"Camera thấy hàng cây, không thấy Car tương ứng."
+lo4,s03f52,p10,Car,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,P4,E6,nang,"Camera thấy bụi cây, không thấy Car tương ứng."
+lo5,s01f18,p4,Car,4786b47f2192ce292397ead3c516b12da550949e4e44e897f74f543f8046a041,P4,OK,,Đối chiếu camera và BEV/Side; không thấy lỗi đáng kể.
+lo5,s01f18,p6,Car,4786b47f2192ce292397ead3c516b12da550949e4e44e897f74f543f8046a041,P4,OK,,Đối chiếu camera và BEV/Side; không thấy lỗi đáng kể.
+lo5,s01f18,p11,Car,4786b47f2192ce292397ead3c516b12da550949e4e44e897f74f543f8046a041,P4,E6,nang,"Camera thấy thân cây và bụi, không thấy Car tương ứng."
+lo5,s01f40,p24,Car,4786b47f2192ce292397ead3c516b12da550949e4e44e897f74f543f8046a041,P4,E6,nang,"Camera thấy người/giá xe đạp, không thấy Car trong hộp."
+lo5,s04f58,p2,Cyclist,4786b47f2192ce292397ead3c516b12da550949e4e44e897f74f543f8046a041,P4,OK,,Đối chiếu camera và BEV/Side; không thấy lỗi đáng kể.
+lo5,s04f58,p6,Cyclist,4786b47f2192ce292397ead3c516b12da550949e4e44e897f74f543f8046a041,P4,E6,nang,Camera không thấy Cyclist trong hộp trên phần đường trống.
+lo5,s04f58,p22,Car,4786b47f2192ce292397ead3c516b12da550949e4e44e897f74f543f8046a041,P4,OK,,Đối chiếu camera và BEV/Side; không thấy lỗi đáng kể.
+lo5,s05f19,p7,Car,4786b47f2192ce292397ead3c516b12da550949e4e44e897f74f543f8046a041,P4,OK,,Đối chiếu camera và BEV/Side; không thấy lỗi đáng kể.
+lo5,s05f19,p33,Car,4786b47f2192ce292397ead3c516b12da550949e4e44e897f74f543f8046a041,P4,OK,,Đối chiếu camera và BEV/Side; không thấy lỗi đáng kể.
+lo6,s01f43,p23,Cyclist,67ec6f74e9f89486e64f2f0f16c89329b4f74e38d300aa2383408358f86bf59d,P4,E2,chinh,"Cyclist có thật nhưng đáy hộp cao hơn mặt đất cục bộ khoảng 0,55 m."
+lo6,s01f56,p19,Car,67ec6f74e9f89486e64f2f0f16c89329b4f74e38d300aa2383408358f86bf59d,P4,E2,chinh,"Car có thật; đáy hộp cao hơn mặt đất cục bộ khoảng 0,43 m."
+lo6,s01f56,p35,Car,67ec6f74e9f89486e64f2f0f16c89329b4f74e38d300aa2383408358f86bf59d,P4,E2,chinh,"Car có thật; đáy hộp cao hơn mặt đất cục bộ khoảng 0,45 m."
+lo6,s02f34,p4,Cyclist,67ec6f74e9f89486e64f2f0f16c89329b4f74e38d300aa2383408358f86bf59d,P4,E6,nang,"Camera chỉ thấy cây/bụi trong vùng hộp, không thấy Cyclist."
+lo6,s03f57,p11,Car,67ec6f74e9f89486e64f2f0f16c89329b4f74e38d300aa2383408358f86bf59d,P4,E6,nang,"Camera thấy bụi cây, không thấy Car tương ứng."
+lo6,s03f57,p16,Car,67ec6f74e9f89486e64f2f0f16c89329b4f74e38d300aa2383408358f86bf59d,P4,E2,chinh,"Car có thật; đáy hộp cao hơn mặt đất cục bộ khoảng 0,53 m."
+lo6,s03f57,p25,Car,67ec6f74e9f89486e64f2f0f16c89329b4f74e38d300aa2383408358f86bf59d,P4,E6,nang,"Camera thấy cây và lề đường, không thấy Car trong hộp."
+lo6,s04f47,p12,Car,67ec6f74e9f89486e64f2f0f16c89329b4f74e38d300aa2383408358f86bf59d,P4,E6,nang,"Camera thấy mặt đường, không thấy Car tương ứng trong hộp."
+lo6,s05f41,p2,Car,67ec6f74e9f89486e64f2f0f16c89329b4f74e38d300aa2383408358f86bf59d,P4,E2,chinh,"Car có thật; đáy hộp cao hơn mặt đất cục bộ khoảng 1,51 m."
+lo6,s05f41,p5,Car,67ec6f74e9f89486e64f2f0f16c89329b4f74e38d300aa2383408358f86bf59d,P4,E2,chinh,"Car có thật; đáy hộp cao hơn mặt đất cục bộ khoảng 0,59 m."
