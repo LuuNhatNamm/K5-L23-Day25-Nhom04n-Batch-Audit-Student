@@ -12,3 +12,5 @@ Seed QC: `random.seed("04n")` · lệnh: `python scripts/qc_sample.py draw data 
 | lo6 | Rework | L-Z | 6 | 4 | model | H1 Car base-ground +0,518 m (n=117); QC E2 6/10, chưa có bản sửa. |
 
 Dùng luật quyết định trong README. QC gợi ý Rework cho `lo1`, `lo3`, `lo5` vì E6 lặp trên 30% mẫu; nhóm ghi nhận đây là cùng lỗi box ma của model ở nhiều lô và Release các lô đó theo quy tắc lỗi chung của model. Giữ Rework cho `lo4` (L-SIZE riêng lô) và `lo6` (L-Z riêng lô), vì các sai lệch cấp lô còn tồn tại sau vòng sửa; chưa có bản sửa cho hai lô này. `lo2` Release vì L-XY cũng xuất hiện ở `lo6` dùng cùng model; QC chỉ thấy E3/E4 rải rác.
+
+`lo1` và `lo2` được Release trên pre-label gốc; không tạo bản label sửa cho hai lô này. Sáu lượt P1 mở box trong `audit_log.csv` chưa có mã quan sát. Ghi chú hiện có chỉ là chỉ số script và trạng thái chờ kết quả soi, nên không đủ căn cứ để điền `OK` hoặc mã lỗi.
