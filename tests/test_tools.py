@@ -64,13 +64,18 @@ class ToolTest(unittest.TestCase):
         run(*args, *(["--fixed", fixed] if fixed else []))
         return {e["lot"]: e for e in json.loads(out.read_text(encoding="utf-8"))}
 
-    def test_starter_flags_only_the_lifted_lot(self):
-        report = self.batch(self.tmp / "report.json")
+    def test_batch_flags_only_the_lifted_lot(self):
+        path = self.tmp / "report.json"
+        report = self.batch(path)
         self.assertEqual(sorted(report), [f"lo{i}" for i in range(1, 7)])
         for name, entry in report.items():
             self.assertEqual(entry["type"], "L-Z" if name == self.LIFTED else "L-NONE", name)
             self.assertEqual(entry["flag"], name == self.LIFTED, name)
         self.assertIn("median_base_car", report[self.LIFTED]["evidence"])
+        entries = json.loads(path.read_text(encoding="utf-8"))
+        h1 = next(entry for entry in entries if entry.get("rule") == "batch_rule_h1_ground")
+        self.assertEqual(h1["lot"], self.LIFTED)
+        self.assertEqual(h1["evidence"]["n_lo_doi_chieu"], 5)
         with (self.tmp / "flags.csv").open(newline="", encoding="utf-8") as handle:
             rows = list(csv.DictReader(handle))
         self.assertTrue(rows and all(r["lot"] == self.LIFTED and r["code"] == "E2" for r in rows))

@@ -11,8 +11,8 @@ Two kinds of rules, found by name:
   batch_rule_*(lot, ctx)  -> {"flag": bool, "type": "L-…", "evidence": {...}} for a whole lot
 `lot` is the list of every box in the lot (all frames). `ctx` gives ctx.points_in(box),
 ctx.ground_z(box) and ctx.neighbors(box, r), each read from the frame the box belongs to.
-The starter ships three box rules from Day 24 and ONE lot rule (median box base per class).
-The other lot rules, and the thresholds, are the group's work: write them from audit_plan.md.
+The report includes the starter rule and the group's H1–H4 lot rules from audit_plan.md.
+Each lot is compared against the other loaded lots using their selected input files.
 """
 
 import argparse
@@ -38,6 +38,14 @@ SIZES = {
 REF_BASE = {"Car": -1.74, "Truck": -1.65, "Bus": -1.73, "Cyclist": -1.56, "Pedestrian": -1.46}
 LOT_TYPES = ("L-YAW", "L-SIZE", "L-Z", "L-XY", "L-OTHER", "L-NONE")
 MAX_RANGE = 50.0
+MIN_CARS = 8             # H1, H2, H3: số box Car tối thiểu mỗi lô (và mỗi lô đối chiếu)
+H1_ABS, H1_DIFF = 0.30, 0.20      # H1: |trung vị đáy - mặt đất| (m) và chênh với trung vị các lô đối chiếu (m)
+H2_RATIO, H2_DIFF = 0.60, 0.25    # H2: tỉ lệ box ngoài Bảng 4.3 và chênh với trung vị các lô đối chiếu
+H3_MIN_POINTS = 5                 # H3: số điểm LiDAR tối thiểu trong box
+H3_ABS, H3_DIFF = 0.30, 0.15      # H3: độ lớn vector lệch tâm (m) và chênh với trung vị các lô đối chiếu (m)
+H4_RADIUS, H4_FLIP_DEG = 8.0, 135 # H4: bán kính tìm Car (m), góc lệch yaw coi là quay ngược
+H4_MIN_PAIRS = 6                  # H4: số cặp Cyclist-Car tối thiểu mỗi lô (và mỗi lô đối chiếu)
+H4_RATE, H4_DIFF = 0.60, 0.25     # H4: tỉ lệ quay ngược và chênh với trung vị các lô đối chiếu
 
 
 class LotContext:
@@ -48,7 +56,9 @@ class LotContext:
         self.by_frame = {}
         for box in boxes:
             self.by_frame.setdefault(box["frame"], []).append(box)
+        self.peers = {}
         self._points = {}
+        self._stats = {}
 
     def points(self, frame):
         if frame not in self._points:
@@ -124,7 +134,144 @@ def batch_rule_base(lot, ctx):
     return {"flag": flag, "type": "L-Z" if flag else "L-NONE", "evidence": evidence}
 
 
-# Add batch_rule_* for the other lot-level types you planned (L-YAW, L-SIZE, L-XY, ...).
+def _wrap_pi(angle):
+    return (angle + math.pi) % math.tau - math.pi
+
+
+def _stat(ctx, key, fn):
+    if key not in ctx._stats:
+        ctx._stats[key] = fn()
+    return ctx._stats[key]
+
+
+def _own_and_peers(lot, ctx, key, fn):
+    """Số đo của lô này và của các lô đối chiếu."""
+    own = _stat(ctx, key, lambda: fn(lot, ctx))
+    peers = [_stat(pctx, key, lambda b=pboxes, c=pctx: fn(b, c))
+             for pboxes, pctx in ctx.peers.values()]
+    return own, peers
+
+
+def _unchecked(evidence, reason):
+    evidence["chua_kiem_duoc"] = reason
+    return {"flag": False, "type": "L-NONE", "evidence": evidence}
+
+
+# ----- H1: L-Z ở Car -----
+def _stat_ground(boxes, ctx):
+    diffs = []
+    for b in boxes:
+        if b["label"] != "Car":
+            continue
+        ground = ctx.ground_z(b)
+        if ground is not None:
+            diffs.append(base(b) - ground)
+    return {"n": len(diffs), "median": statistics.median(diffs) if diffs else None}
+
+
+def batch_rule_h1_ground(lot, ctx):
+    own, peers = _own_and_peers(lot, ctx, "h1", _stat_ground)
+    refs = [p["median"] for p in peers if p["n"] >= MIN_CARS]
+    cars = [base(b) for b in lot if b["label"] == "Car"]
+    evidence = {"n_car_ground": own["n"], "n_lo_doi_chieu": len(refs)}
+    if cars:
+        evidence["median_base_car"] = round(statistics.median(cars), 3)
+        evidence["ref_base_car_readme"] = REF_BASE["Car"]
+    if own["n"] < MIN_CARS or not refs:
+        return _unchecked(evidence, "thiếu box Car đo được mặt đất hoặc thiếu lô đối chiếu")
+    ref = statistics.median(refs)
+    med = own["median"]
+    evidence.update(median_base_minus_ground=round(med, 3), median_cac_lo_doi_chieu=round(ref, 3),
+                    chenh=round(med - ref, 3))
+    flag = abs(med) >= H1_ABS and abs(med - ref) >= H1_DIFF
+    return {"flag": flag, "type": "L-Z" if flag else "L-NONE", "evidence": evidence}
+
+
+# ----- H2: L-SIZE ở Car -----
+def _stat_size(boxes, ctx):
+    cars = [b for b in boxes if b["label"] == "Car"]
+    if not cars:
+        return {"n": 0}
+    dims = SIZES["Car"]
+    out = sum(any(not lo <= b[k] <= hi for k, (lo, hi) in zip("lwh", dims)) for b in cars)
+    meds = {k: statistics.median(b[k] for b in cars) for k in "lwh"}
+    median_out = any(not lo <= meds[k] <= hi for k, (lo, hi) in zip("lwh", dims))
+    return {"n": len(cars), "ratio": out / len(cars), "meds": meds, "median_out": median_out}
+
+
+def batch_rule_h2_size(lot, ctx):
+    own, peers = _own_and_peers(lot, ctx, "h2", _stat_size)
+    refs = [p["ratio"] for p in peers if p["n"] >= MIN_CARS]
+    evidence = {"n_car": own["n"], "n_lo_doi_chieu": len(refs)}
+    if own["n"] < MIN_CARS or not refs:
+        return _unchecked(evidence, "thiếu box Car hoặc thiếu lô đối chiếu")
+    ref = statistics.median(refs)
+    evidence.update({f"median_{k}": round(v, 2) for k, v in own["meds"].items()})
+    evidence.update(median_ngoai_bang=own["median_out"], ty_le_ngoai_bang=round(own["ratio"], 3),
+                    median_ty_le_cac_lo_doi_chieu=round(ref, 3), chenh=round(own["ratio"] - ref, 3))
+    flag = own["median_out"] and own["ratio"] >= H2_RATIO and own["ratio"] - ref >= H2_DIFF
+    return {"flag": flag, "type": "L-SIZE" if flag else "L-NONE", "evidence": evidence}
+
+
+# ----- H3: L-XY ở Car -----
+def _stat_center(boxes, ctx):
+    dxs, dys = [], []
+    for b in boxes:
+        if b["label"] != "Car":
+            continue
+        pts = ctx.points_in(b)
+        if len(pts) < H3_MIN_POINTS:
+            continue
+        dxs.append(b["x"] - float(pts[:, 0].mean()))   # tâm box - tâm các điểm bên trong
+        dys.append(b["y"] - float(pts[:, 1].mean()))
+    if not dxs:
+        return {"n": 0}
+    mdx, mdy = statistics.median(dxs), statistics.median(dys)
+    return {"n": len(dxs), "dx": mdx, "dy": mdy, "mag": math.hypot(mdx, mdy)}
+
+
+def batch_rule_h3_center(lot, ctx):
+    own, peers = _own_and_peers(lot, ctx, "h3", _stat_center)
+    refs = [p["mag"] for p in peers if p["n"] >= MIN_CARS]
+    evidence = {"n_car_du_diem": own["n"], "n_lo_doi_chieu": len(refs)}
+    if own["n"] < MIN_CARS or not refs:
+        return _unchecked(evidence, "thiếu box Car có đủ điểm hoặc thiếu lô đối chiếu")
+    ref = statistics.median(refs)
+    evidence.update(median_dx=round(own["dx"], 3), median_dy=round(own["dy"], 3),
+                    do_lon=round(own["mag"], 3), median_do_lon_cac_lo_doi_chieu=round(ref, 3),
+                    chenh=round(own["mag"] - ref, 3))
+    flag = own["mag"] >= H3_ABS and own["mag"] - ref >= H3_DIFF
+    return {"flag": flag, "type": "L-XY" if flag else "L-NONE", "evidence": evidence}
+
+
+# ----- H4: L-YAW ở Cyclist -----
+def _stat_yaw(boxes, ctx):
+    pairs = flipped = 0
+    for b in boxes:
+        if b["label"] != "Cyclist":
+            continue
+        cars = [o for o in ctx.neighbors(b, H4_RADIUS) if o["label"] == "Car"]
+        if not cars:
+            continue
+        near = min(cars, key=lambda o: math.hypot(o["x"] - b["x"], o["y"] - b["y"]))
+        pairs += 1
+        if abs(_wrap_pi(b["yaw"] - near["yaw"])) > math.radians(H4_FLIP_DEG):
+            flipped += 1
+    return {"pairs": pairs, "flipped": flipped, "rate": flipped / pairs if pairs else None}
+
+
+def batch_rule_h4_yaw(lot, ctx):
+    own, peers = _own_and_peers(lot, ctx, "h4", _stat_yaw)
+    refs = [p["rate"] for p in peers if p["pairs"] >= H4_MIN_PAIRS]
+    evidence = {"n_cap": own["pairs"], "n_quay_nguoc": own["flipped"], "n_lo_doi_chieu": len(refs)}
+    if own["pairs"] < H4_MIN_PAIRS or not refs:
+        return _unchecked(evidence, "thiếu cặp Cyclist-Car hoặc thiếu lô đối chiếu")
+    ref = statistics.median(refs)
+    evidence.update(ty_le=round(own["rate"], 3), median_ty_le_cac_lo_doi_chieu=round(ref, 3),
+                    chenh=round(own["rate"] - ref, 3),
+                    luu_y="chỉ là dấu hiệu, cần xác nhận bằng >= 2 lượt xem camera")
+    flag = own["rate"] >= H4_RATE and own["rate"] - ref >= H4_DIFF
+    return {"flag": flag, "type": "L-YAW" if flag else "L-NONE", "evidence": evidence}
 
 
 def read_lot(path):
@@ -176,10 +323,15 @@ def class_table(name, boxes):
 def run(lots):
     box_rules = [(n, f) for n, f in globals().items() if n.startswith("rule_") and callable(f)]
     lot_rules = [(n, f) for n, f in globals().items() if n.startswith("batch_rule_") and callable(f)]
-    report, flags, table = [], [], []
+    prepared = {}
     for name, (lot_dir, path) in lots.items():
         boxes = read_lot(path)
-        ctx = LotContext(lot_dir, boxes)
+        prepared[name] = (boxes, LotContext(lot_dir, boxes))
+    for name, (_, ctx) in prepared.items():
+        ctx.peers = {peer_name: peer for peer_name, peer in prepared.items() if peer_name != name}
+
+    report, flags, table = [], [], []
+    for name, (boxes, ctx) in prepared.items():
         for box in boxes:
             for rule_name, rule in box_rules:
                 flags.extend((name, box["frame"], box["box_id"], box["label"], code, rule_name)
