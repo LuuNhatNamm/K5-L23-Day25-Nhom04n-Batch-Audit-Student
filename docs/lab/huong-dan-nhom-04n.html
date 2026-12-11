@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Day 25 · Phân công lab nhóm 04n</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f4ef;
+      --surface: #fff;
+      --ink: #142d27;
+      --muted: #465b54;
+      --border: #cbd5ca;
+      --forest: #163c32;
+      --highlight: #daed99;
+      --tint: #edf3e8;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      line-height: 1.62;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    .wrap { inline-size: min(74rem, 100% - 2rem); margin-inline: auto; }
+    a { color: inherit; text-underline-offset: .22em; }
+    :focus-visible { outline: 3px solid #a85a12; outline-offset: 4px; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { line-height: 1.16; }
+    h1 { font-size: clamp(2.5rem, 1.9rem + 3.4vw, 4.9rem); letter-spacing: -.045em; }
+    h2 { font-size: clamp(1.65rem, 1.28rem + 1.45vw, 2.55rem); letter-spacing: -.035em; }
+    h3 { font-size: 1.34rem; letter-spacing: -.02em; }
+    p + p { margin-block-start: .75rem; }
+    code { font-family: ui-monospace, Consolas, monospace; font-size: .91em; overflow-wrap: anywhere; }
+    time { font-variant-numeric: tabular-nums; }
+    section, article { scroll-margin-block-start: 1rem; }
+    .skip { position: absolute; inset-block-start: .75rem; inset-inline-start: .75rem; z-index: 1; padding: .5rem 1rem; background: var(--surface); }
+    .skip:not(:focus) { clip-path: inset(50%); }
+
+    .hero { background: var(--forest); color: var(--surface); border-block-end: .36rem solid var(--highlight); }
+    .hero .wrap { padding-block: clamp(2rem, 1rem + 5vw, 5.25rem) 2.2rem; }
+    .context { color: var(--highlight); font-size: .92rem; font-weight: 700; letter-spacing: .05em; margin-block-end: .65rem; }
+    .intro { max-inline-size: 45rem; margin-block-start: 1rem; color: #deebe4; font-size: 1.08rem; }
+    .deadlines { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); margin: 2rem 0 0; padding: 0; gap: .75rem; }
+    .deadlines li { list-style: none; border: 1px solid #659082; padding: .8rem 1rem; border-radius: .55rem; }
+    .deadlines strong { color: var(--highlight); display: block; font-size: 1.3rem; }
+    .deadlines a { color: #eff8ee; }
+
+    main { padding-block: 1.75rem 3.5rem; }
+    main > section + section { margin-block-start: clamp(2.6rem, 2rem + 2vw, 4rem); }
+    .quick-links, .source-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+    .quick-links { margin-block-end: 1.75rem; }
+    .quick-links a, .source-links a, .back-link { display: inline-flex; align-items: center; min-block-size: 2rem; }
+    .lead { margin-block-start: .6rem; color: var(--muted); max-inline-size: 65ch; }
+    .people { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .8rem; margin-block-start: 1rem; }
+    .person-link { display: grid; align-content: start; gap: .35rem; padding: 1rem; min-inline-size: 0; border: 1px solid var(--border); border-radius: .65rem; background: var(--surface); text-decoration: none; }
+    .person-link:hover { background: var(--tint); }
+    .person-link strong { font-size: 1.1rem; text-decoration: underline; }
+    .person-link span { color: var(--muted); font-size: .92rem; }
+    .role { display: inline-block; inline-size: fit-content; padding: .12rem .46rem; border-radius: .25rem; background: var(--highlight); color: var(--ink); font-weight: 750; font-variant-numeric: tabular-nums; }
+
+    .profiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); gap: 1rem; margin-block-start: 1rem; }
+    .profile { min-inline-size: 0; background: var(--surface); border: 1px solid var(--border); border-radius: .7rem; }
+    .profile:target { outline: 3px solid var(--forest); outline-offset: 3px; }
+    .profile header { padding: 1rem 1.15rem; background: var(--tint); border-radius: .65rem .65rem 0 0; border-block-end: 1px solid var(--border); }
+    .profile h3 { display: flex; align-items: baseline; flex-wrap: wrap; gap: .5rem; }
+    .profile h3 .role { font-size: .88rem; }
+    .profile header p { margin-block-start: .42rem; color: var(--muted); font-size: .92rem; }
+    .steps { list-style: none; margin: 0; padding: 0 1.15rem; }
+    .steps li { padding-block: .8rem; border-block-end: 1px solid var(--border); }
+    .steps strong { display: block; margin-block-end: .1rem; }
+    .profile footer { padding: .8rem 1.15rem 1rem; font-size: .92rem; }
+    .profile footer p { margin-block-end: .3rem; }
+
+    .table-scroll { overflow-x: auto; margin-block: 1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); }
+    table { border-collapse: collapse; inline-size: 100%; min-inline-size: 37rem; font-size: .95rem; }
+    caption { text-align: start; font-weight: 750; padding: .75rem .9rem; }
+    th, td { text-align: start; padding: .65rem .9rem; border-block-start: 1px solid var(--border); }
+    thead { background: var(--tint); }
+    .note { background: var(--tint); border-inline-start: .26rem solid var(--forest); padding: .85rem 1rem; margin-block-start: 1rem; }
+    .note p + p { margin-block-start: .5rem; }
+    .workflow { padding-inline-start: 1.4rem; margin-block-end: 0; }
+    .workflow li + li { margin-block-start: .6rem; }
+    details { margin-block-start: 1rem; border: 1px solid var(--border); background: var(--surface); border-radius: .55rem; }
+    summary { cursor: pointer; font-weight: 750; padding: .8rem 1rem; }
+    .commands { padding: 0 1rem 1rem; }
+    .commands p { margin-block-start: .6rem; }
+    pre { margin-block: .55rem 0; padding: .75rem; background: var(--tint); color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+    .site-footer { border-block-start: 1px solid var(--border); padding-block: 1rem 2rem; }
+
+    @media (max-width: 42rem) {
+      th, td { padding-inline: .65rem; }
+      .hero .wrap { padding-block-end: 1.5rem; }
+    }
+
+    @media print {
+      :root { --paper: #fff; }
+      .hero { background: #fff; color: var(--ink); border-color: var(--border); }
+      .context, .intro, .deadlines strong, .deadlines a { color: var(--ink); }
+      .wrap { inline-size: 100%; }
+      .hero .wrap { padding-block: 1rem; }
+      .profiles { display: block; }
+      .profile { margin-block-end: .75rem; break-inside: avoid; }
+      .quick-links, .back-link, .skip { display: none; }
+      .table-scroll { overflow: visible; }
+      table { min-inline-size: 0; }
+      h2, h3 { break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="hero">
+    <div class="wrap">
+      <p class="context">K5-L23 · NHÓM 04n · DAY 25</p>
+      <h1>Kiểm định 6 lô pre-label</h1>
+      <p class="intro">Chọn tên của bạn để xem việc cần làm, lô phụ trách và người nhận bàn giao. Nhóm dùng chung 40 lượt soi trước QC và ra quyết định cho từng lô dựa trên bản cuối.</p>
+      <ul class="deadlines" role="list" aria-label="Ba mốc Git của nhóm">
+        <li><strong><time datetime="15:00">Trước 15:00</time></strong><a href="#p1">Push kế hoạch kiểm định</a></li>
+        <li><strong><time datetime="17:25">17:25</time></strong><a href="#khoa-bai">Push <code>lock-d25</code></a></li>
+        <li><strong>Sau phản biện</strong><a href="#nop-cuoi">Push <code>submit-d25</code> và nộp LMS</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="wrap" id="noi-dung" tabindex="-1">
+    <nav class="quick-links" aria-label="Mục lục">
+      <a href="#thanh-vien">Thành viên</a>
+      <a href="#ban-giao">Bàn giao lô</a>
+      <a href="#quy-trinh">Quy trình chung</a>
+      <a href="#nop-bai">Khóa và nộp bài</a>
+    </nav>
+
+    <section id="thanh-vien">
+      <h2>Việc của từng thành viên</h2>
+      <nav class="people" aria-label="Đi đến phần việc cá nhân">
+        <a class="person-link" href="#p1"><span class="role">P1</span><strong>Lưu Nhật Nam</strong><span>Điều phối và nộp bài</span></a>
+        <a class="person-link" href="#p2"><span class="role">P2</span><strong>Lê Hoàng Đức</strong><span>Script và máy chung</span></a>
+        <a class="person-link" href="#p3"><span class="role">P3</span><strong>Trần Hữu Thủy</strong><span>Nhật ký và báo cáo lỗi</span></a>
+        <a class="person-link" href="#p4"><span class="role">P4</span><strong>Nguyễn Mạnh Quang</strong><span>QC và quyết định</span></a>
+      </nav>
+
+      <div class="profiles">
+        <article class="profile" id="p1">
+          <header>
+            <h3><span class="role">P1</span> Lưu Nhật Nam</h3>
+            <p>2A202603243 · Điều phối · Máy giữ <code>lo1</code>, <code>lo2</code></p>
+          </header>
+          <ol class="steps" role="list">
+            <li><strong>14:00–14:40 · Chuẩn bị và T1</strong> Chọn frame Day 24 cùng bản v1 do Coach chỉ định, lưu CSV vào <code>local/day24_v1.csv</code>. Điều phối task một frame, gom kết quả ba phép so sánh và viết <code>prelabel_report.md</code>.</li>
+            <li><strong>14:40–15:00 · T2</strong> Nhận số lượng từ Đức, thống nhất ít nhất 3 giả thuyết, ngưỡng, cách chọn box và giới hạn từng lô. Soát <code>audit_plan.md</code>, chạy checkpoint <code>plan</code> và push trước 15:00.</li>
+            <li><strong>15:00–16:45 · T3 và T4</strong> Đối chiếu ngưỡng với Bảng 4.3. Vòng 1 đọc báo cáo <code>lo1</code>, <code>lo2</code> rồi giao Đức. Vòng 2 nhận <code>lo6</code> từ Quang, soi và sửa nếu có bằng chứng, giao Đức xác minh. Vòng 3 nhận bản <code>lo5</code> từ Quang để xác minh.</li>
+            <li><strong>16:45–17:25 · T5 và T6</strong> Gửi Thủy bằng chứng Day 24. QC <code>lo1</code>, <code>lo2</code> theo mẫu Quang chia, soát kết luận và nguyên nhân gốc của 6 lô. Khóa bài và push <code>lock-d25</code> lúc 17:25.</li>
+            <li><strong>17:25 trở đi · T7 và T8</strong> Tổng hợp slide 1 và 5, điều phối trình bày. Gom PDF, báo cáo nhóm và bốn báo cáo cá nhân, rồi kiểm tra và push <code>submit-d25</code>.</li>
+          </ol>
+          <footer><p>Báo cáo cá nhân <code>2A202603243_LuuNhatNam.md</code></p><a class="back-link" href="#thanh-vien">Về danh sách thành viên</a></footer>
+        </article>
+
+        <article class="profile" id="p2">
+          <header>
+            <h3><span class="role">P2</span> Lê Hoàng Đức</h3>
+            <p>2A202603334 · Script · Máy giữ <code>lo3</code>, <code>lo4</code> và dữ liệu đủ 6 lô</p>
+          </header>
+          <ol class="steps" role="list">
+            <li><strong>14:00–14:40 · Chuẩn bị và T1</strong> Kiểm đủ dữ liệu trên máy chung. Chạy <code>pp_prelabel.py</code> ở repo Day 14 cho frame đã chọn. Chép kết quả vào <code>local/t1_pp.json</code> trong repo Day 25, đưa vào task T1 trên máy chung và xuất <code>local/t1_pre.csv</code>.</li>
+            <li><strong>14:40–15:00 · T2</strong> Chạy <code>python check_setup.py --data data --counts</code>. Gửi Nam số box theo class và danh sách frame để lên kế hoạch.</li>
+            <li><strong>15:00–15:50 · T3</strong> Bổ sung <code>src/batch_checks.py</code> và chạy đủ 6 lô. Xuất <code>batch_report.json</code> và <code>flags.csv</code>. Phối hợp Quang ghi cảnh báo nhầm và điểm script bỏ sót vào <code>script_note.md</code>.</li>
+            <li><strong>15:50–16:45 · T4</strong> Vòng 1 đọc <code>lo3</code>, <code>lo4</code> rồi giao Thủy. Vòng 2 nhận <code>lo1</code>, <code>lo2</code> từ Nam, soi và sửa nếu đủ bằng chứng, giao Thủy xác minh. Vòng 3 xác minh <code>lo6</code> từ Nam. Gom các bản cuối và xuất <code>batch_report_sau_sua.json</code> trước 16:45.</li>
+            <li><strong>16:45 trở đi · T5–T8</strong> Gửi Thủy số đo và đường dẫn bằng chứng. Bàn giao bộ JSON cuối cho Quang, QC <code>lo3</code>, <code>lo4</code> theo mẫu, làm slide 3 về cảnh báo đúng, nhầm và bỏ sót.</li>
+          </ol>
+          <footer><p>Báo cáo cá nhân <code>2A202603334_LeHoangDuc.md</code></p><a class="back-link" href="#thanh-vien">Về danh sách thành viên</a></footer>
+        </article>
+
+        <article class="profile" id="p3">
+          <header>
+            <h3><span class="role">P3</span> Trần Hữu Thủy</h3>
+            <p>2A202604042 · Nhật ký và lỗi model · Máy giữ <code>lo5</code></p>
+          </header>
+          <ol class="steps" role="list">
+            <li><strong>14:00–14:40 · Chuẩn bị và T1</strong> Kiểm task <code>lo5</code>. Trong task T1, xử lý 10 box đầu theo <code>pp_id</code>, ghi giữ, sửa, xóa và vật bị bỏ sót. Lưu job, gửi ID cho Quang và bằng chứng cho Nam.</li>
+            <li><strong>14:40–15:50 · T2 và T3</strong> Báo số lượt đã dùng ở T1 nếu có trên 6 lô. Chuẩn bị mẫu <code>audit_log.csv</code>, <code>fix_log.csv</code>, thống nhất cách mỗi người chuyển dòng log về một bản chung trước 16:45.</li>
+            <li><strong>15:50–16:45 · T4</strong> Vòng 1 đọc <code>lo5</code> rồi giao Quang. Vòng 2 nhận <code>lo3</code>, <code>lo4</code> từ Đức, soi và sửa nếu đủ bằng chứng, giao Quang xác minh. Vòng 3 xác minh <code>lo1</code>, <code>lo2</code> từ Đức. Gộp nhật ký, đếm <code>opened=Y</code> và báo số còn lại khi đổi vòng.</li>
+            <li><strong>16:45–17:10 · T5</strong> Viết <code>model_defect_report.md</code> với bảng class × khoảng cách × lô và ít nhất 2 đối chiếu Day 24. Gom ít nhất 3 phiếu <code>tickets/TK-*.md</code>, mỗi phiếu có số đo và ví dụ frame/box cụ thể.</li>
+            <li><strong>17:10 trở đi · T6–T8</strong> QC <code>lo5</code> theo mẫu Quang chia. Làm slide 2 về ngân sách thực dùng và chuẩn bị số từ nhật ký để trả lời phản biện.</li>
+          </ol>
+          <footer><p>Báo cáo cá nhân <code>2A202604042_TranHuuThuy.md</code></p><a class="back-link" href="#thanh-vien">Về danh sách thành viên</a></footer>
+        </article>
+
+        <article class="profile" id="p4">
+          <header>
+            <h3><span class="role">P4</span> Nguyễn Mạnh Quang</h3>
+            <p>2A202603241 · QC và quyết định · Máy giữ <code>lo6</code></p>
+          </header>
+          <ol class="steps" role="list">
+            <li><strong>14:00–14:40 · Chuẩn bị và T1</strong> Kiểm task <code>lo6</code>. Xuất job T1 ra <code>local/t1_final.csv</code>. Chạy ba phép <code>cost</code> giữa pre-label, bản đã sửa và CSV v1, chạy <code>checks.py</code> của Day 24 trên <code>t1_pre.csv</code> rồi gửi số và lỗi cho Nam.</li>
+            <li><strong>14:40–15:50 · T2 và T3</strong> Giúp Nam viết điều kiện bác bỏ giả thuyết. Kiểm kết quả script ở cấp class/lô với Đức, chuẩn bị quy trình đối chiếu <code>frame</code>, <code>box_id</code> và <code>pp_id</code> khi QC.</li>
+            <li><strong>15:50–16:45 · T4</strong> Vòng 1 đọc <code>lo6</code> rồi giao Nam. Vòng 2 nhận <code>lo5</code> từ Thủy, soi và sửa nếu đủ bằng chứng, giao Nam xác minh. Vòng 3 xác minh <code>lo3</code>, <code>lo4</code> từ Thủy.</li>
+            <li><strong>16:45–17:25 · T5 và T6</strong> Gửi Thủy bằng chứng, chuẩn bị rút mẫu. Khi Đức chốt bản cuối, rút QC bằng seed <code>04n</code>, chia theo máy giữ task và tự QC <code>lo6</code>. Gộp <code>qc.csv</code>, chạy <code>summary</code>, soạn <code>decision.md</code> và <code>diagnosis.json</code>, trình Nam soát trước khi khóa.</li>
+            <li><strong>17:25 trở đi · T7 và T8</strong> Làm slide 4 về quyết định, nguyên nhân gốc và điều bỏ sót. Nếu nhóm đổi phán quyết, ghi bằng chứng và nguyên nhân gốc phù hợp vào <code>verdict_revised.json</code>.</li>
+          </ol>
+          <footer><p>Báo cáo cá nhân <code>2A202603241_NguyenManhQuang.md</code></p><a class="back-link" href="#thanh-vien">Về danh sách thành viên</a></footer>
+        </article>
+      </div>
+    </section>
+
+    <section id="ban-giao">
+      <h2>Bàn giao lô trong T4</h2>
+      <p class="lead">Task gốc ở máy được giao suốt buổi. Khi đến lượt mình, sang máy giữ lô đó. Máy Đức giữ dữ liệu cả 6 lô để chạy script và rút mẫu QC.</p>
+      <div class="table-scroll" role="region" aria-labelledby="lich-luan-chuyen" tabindex="0">
+        <table>
+          <caption id="lich-luan-chuyen">Luân chuyển theo nhóm 4 người trong guideline</caption>
+          <thead><tr><th scope="col">Lô</th><th scope="col">Máy giữ task</th><th scope="col">15:50–16:00<br>Đọc cảnh báo</th><th scope="col">16:00–16:25<br>Soi và sửa</th><th scope="col">16:25–16:45<br>Xác minh</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>lo1</code>, <code>lo2</code></th><td>Nam</td><td>P1 · Nam</td><td>P2 · Đức</td><td>P3 · Thủy</td></tr>
+            <tr><th scope="row"><code>lo3</code>, <code>lo4</code></th><td>Đức</td><td>P2 · Đức</td><td>P3 · Thủy</td><td>P4 · Quang</td></tr>
+            <tr><th scope="row"><code>lo5</code></th><td>Thủy</td><td>P3 · Thủy</td><td>P4 · Quang</td><td>P1 · Nam</td></tr>
+            <tr><th scope="row"><code>lo6</code></th><td>Quang</td><td>P4 · Quang</td><td>P1 · Nam</td><td>P2 · Đức</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ol class="workflow">
+        <li><strong>Vòng 1.</strong> Giao mã lỗi nghi ngờ, class, số đo, cỡ mẫu và danh sách frame/box ưu tiên. Chỉ đọc kết quả script ở vòng này.</li>
+        <li><strong>Vòng 2.</strong> Nếu nghi lỗi cả lô, mở thêm tối đa 3 box để xác nhận. Bàn giao chỉ số trước/sau, tham số, phạm vi sửa và tệp <code>lo&lt;n&gt;_fixed.json</code> nếu có. Ghi từng lượt mở và từng phép sửa.</li>
+        <li><strong>Vòng 3.</strong> Với lô đã sửa, mở ít nhất 2 box khác để xác minh. Ghi bằng chứng giữ hoặc hoàn tác, chuyển phiên bản cuối về máy Đức. Nếu sửa làm xấu hơn, hoàn tác trước khi rút QC.</li>
+      </ol>
+      <aside class="note" aria-label="Ngân sách soi box">
+        <p><strong>Dự toán T2.</strong> Mỗi lô dành tối đa 4 lượt cho vòng 2 và 2 lượt cho vòng 3, cộng 4 lượt dự phòng chung, tổng 40. Đây là mức dự trù để Nam chốt trong <code>audit_plan.md</code>. Nếu đã soi box thuộc 6 lô ở T1, trừ các lượt đó vào dự toán trước khi chốt.</p>
+        <p>Ghi một dòng <code>opened=Y</code> với mã vai cho mỗi lần mở. Lượt xác minh T4 tính vào 40. Script và QC T6 có cách đếm riêng. Sau 15:00, mọi thay đổi kế hoạch cần ghi giờ và lý do.</p>
+      </aside>
+    </section>
+
+    <section id="quy-trinh">
+      <h2>Quy trình chung trên máy lab</h2>
+      <ol class="workflow">
+        <li><strong>Trước 14:10.</strong> Dùng fork public của nhóm, cài môi trường và mở CVAT local. Tải <code>d25-lots.enc</code>, mở gói khi Coach công bố mật khẩu. Kiểm đủ 6 lô trên máy Đức. Tạo task có pre-label theo phân công máy và ghi lại ID task/job để bàn giao. Xem <a href="../../README.md">hướng dẫn chuẩn bị</a>.</li>
+        <li><strong>T1 và T3.</strong> T1 dùng một frame Day 24 và CSV v1 do Coach chỉ định. Ba phép <code>cost</code> lần lượt so pre-label với bản CVAT đã sửa, pre-label với v1, và bản CVAT đã sửa với v1. T3 đo theo class và lô về kích thước, đáy box, mặt đất, lệch tâm LiDAR, dấu hiệu Cyclist quay ngược và tỷ lệ mã E. Xác nhận dấu hiệu yaw bằng ít nhất 2 lượt xem camera trong T4.</li>
+        <li><strong>T6.</strong> Rút mẫu từ JSON cuối với seed <code>04n</code>. Xem ít nhất 60 box hợp lệ, tối thiểu 8 mỗi lô nếu đủ, trong bán kính ngang 50 m. Tra <code>frame</code> và vị trí <code>box_id</code> trong JSON để lấy <code>pp_id</code> rồi tìm trên đúng task CVAT chứa bản cuối. Với bản sửa bằng script, chuẩn bị task xem bản sửa từ cùng <code>cvat.zip</code> từ T4 hoặc T5. Điền mã reviewer cho mỗi dòng, ghi <code>OK</code> và để trống mức lỗi nếu box đúng, hoặc ghi E1–E8 và mức tương ứng nếu sai. Giữ <code>lot_sha256</code> do script ghi. Nếu bản cuối đổi sau khi rút, rút lại và QC lại.</li>
+        <li><strong>Quyết định cho 6 lô.</strong> Chọn Release khi lô dùng được, Hold khi bằng chứng chưa đủ, Rework khi lỗi cả lô vẫn còn. Lỗi lẻ và độ lệch tương tự trên các lô cùng model được đưa vào báo cáo lỗi model theo guideline. Trong <code>diagnosis.json</code>, điền đúng tên <code>lo&lt;n&gt;_fixed.json</code> vào <code>final_file</code> nếu có sửa, hoặc để chuỗi rỗng nếu dùng bản gốc. Với lô dưới 8 box đủ điều kiện, QC toàn bộ, ghi <code>qc_shortfall</code> và giữ Hold đến lúc nộp. Nếu tổng dưới 60, xem hết và ghi số thực tế vào <code>decision.md</code>. Hold và Rework cần <code>root_cause</code> hợp lệ.</li>
+      </ol>
+      <details>
+        <summary>Lệnh chuẩn bị CVAT và chạy kiểm định</summary>
+        <div class="commands">
+          <p>Ví dụ Nam tạo task cho hai lô. Đức đổi thành <code>--lot 3 --lot 4</code>, Thủy dùng <code>--lot 5</code>, Quang dùng <code>--lot 6</code>. Đổi <code>TAI_KHOAN</code> thành tài khoản CVAT trên máy đó. Máy chỉ giữ một phần dữ liệu thì thêm <code>--lots</code> cùng tên lô được giao vào lệnh <code>check_setup.py</code>.</p>
+          <pre><code>python -m pip install -r requirements.txt
+python -m labkit.vault unlock d25-lots.enc --out data
+python check_setup.py --data data --cvat-url http://localhost:8080
+python scripts/prelabel.py create --group 04n --lot 1 --lot 2 --host http://localhost:8080 --user TAI_KHOAN</code></pre>
+          <p>Chạy trên máy chung từ thư mục repo. Lệnh <code>draw</code> dùng trong T6 sau khi đã gom bản cuối, còn <code>summary</code> chạy sau khi cả nhóm đã điền QC.</p>
+          <pre><code>python src/batch_checks.py data --out ket-qua/batch_report.json --flags ket-qua/flags.csv
+python src/batch_checks.py data --fixed ket-qua --out ket-qua/batch_report_sau_sua.json
+python scripts/audit_report.py ket-qua/audit_log.csv
+python scripts/qc_sample.py draw data --group 04n --fixed ket-qua --out ket-qua/qc.csv
+python scripts/qc_sample.py summary ket-qua/qc.csv --data data --fixed ket-qua</code></pre>
+          <p>Lệnh T1, xuất bản sửa trong CVAT và các ví dụ tham số ở <a href="../../ngay-25/lab-25.md">hướng dẫn từng chặng</a>.</p>
+        </div>
+      </details>
+    </section>
+
+    <section id="nop-bai">
+      <h2>Khóa bài, phản biện và nộp</h2>
+      <ol class="workflow">
+        <li><strong>Trước 15:00.</strong> Nam chạy checkpoint <code>plan</code>, commit và push <code>ket-qua/audit_plan.md</code>. Kiểm bản kế hoạch đã hiện trên fork.</li>
+        <li id="khoa-bai"><strong>17:25.</strong> Quang bàn giao QC và chẩn đoán ban đầu. Nam stage <code>TEAM.md</code>, <code>src</code>, <code>ket-qua</code>, chạy checkpoint <code>lock</code> rồi commit, tag và push <code>lock-d25</code> theo <a href="../../SUBMISSION.md">quy định nộp bài</a>.</li>
+        <li><strong>17:25–18:00.</strong> Cả nhóm đối chiếu đáp án, thêm điều bỏ sót vào slide 4 và chuẩn bị trình bày 3 phút, trả lời chất vấn 4 phút theo lịch Coach. Ghi phán quyết thay đổi và bằng chứng trong <code>verdict_revised.json</code> nếu có.</li>
+        <li id="nop-cuoi"><strong>Sau phản biện.</strong> Gửi Nam PDF 5 slide và báo cáo của từng người trong <code>report/team/</code>, mỗi báo cáo có 3 câu exit ticket. Nam hoàn tất <code>group_report.md</code>, chạy checkpoint <code>submit</code> sau khi stage rồi push <code>submit-d25</code>. Mỗi người tự nộp URL fork trên LMS. Hạn mặc định của ca chiều là 11:59 GMT+7 ngày hôm sau, theo thông báo của Coach nếu có thay đổi.</li>
+      </ol>
+      <div class="note">
+        <p><strong>Mỗi người ghi trong lúc làm.</strong> Điền dòng T1 và các lô qua ba vòng trong phiếu cá nhân trước T7. Ghi một thay đổi nhận định sau khi soi để Quang gom vào slide 4. Sau T7, tự đối chiếu và viết đủ ba câu exit ticket.</p>
+        <p>Fork public chỉ chứa code, văn bản và số liệu nhãn. Giữ dữ liệu VF, ảnh camera, ảnh CVAT/BEV, gói dữ liệu và mật khẩu trên máy. PDF chỉ dùng bảng, biểu đồ và sơ đồ.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <nav class="wrap source-links" aria-label="Tài liệu lab">
+      <a href="../../TEAM.md">TEAM.md</a>
+      <a href="../../ngay-25/lab-25.md">Hướng dẫn từng chặng</a>
+      <a href="../../ngay-25/phieu-ca-nhan.md">Phiếu cá nhân</a>
+      <a href="../../CHECKPOINTS.md">Mốc tự soát</a>
+      <a href="../../RULES.md">Quy định lab</a>
+      <a href="timer-lab-25.html">Đồng hồ lab</a>
+    </nav>
+  </footer>
+</body>
+</html>
