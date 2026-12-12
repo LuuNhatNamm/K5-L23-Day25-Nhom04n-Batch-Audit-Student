@@ -105,5 +105,16 @@ Số `n` trong script có thể nhỏ hơn số ở T2 vì script bỏ box xa h�
 - Dựng task cho frame T1: công cụ `vf_cvat.py` không có lệnh tạo task một frame bất kỳ, nên mình mượn lệnh `prelabel` của repo Day 14 với một student ID riêng để tạo task một frame có sẵn box pre-label.
 - Đổi cấu hình giữa chừng: nhóm chuyển sang `best_config.json` sau khi mình đã dựng task 38 box, nên phải xuất lại `t1_pre.csv` và dựng lại task, rồi báo cả nhóm bỏ task cũ.
 
+#8. Exit ticket: 
+
+1. Lỗi cả lô và lỗi một box khác nhau thế nào?
+Lỗi cả lô là lệch có hệ thống của một class trong một lô, khác rõ so với các lô còn lại (ví dụ lo6 đáy Car cao hơn mặt đất 0,518 m so với 0,079 m), và sửa bằng một tham số chung. Lỗi một box là lỗi lẻ (mã E1–E8), phải sửa hoặc xóa từng box.
+
+2. Khi nào giữ hoặc hoàn tác phép sửa?
+Giữ khi chỉ số đo trước và sau tốt lên và ít nhất 2 box khác xác minh đúng. Hoàn tác khi chỉ số hoặc quan sát xấu đi, và phải làm trước khi rút QC.
+
+3. Lô sau sửa chỉ còn 7 box đủ điều kiện QC thì sao?
+Xem hết 7 box, chọn Hold và ghi qc_shortfall trong diagnosis.json, kèm root_cause. Mẫu thiếu được bù từ lô khác cho đủ 60 box.
+
 
 
