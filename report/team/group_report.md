@@ -30,10 +30,14 @@ Báo cáo P2 có thêm phép thử T1 dùng cấu hình `best_config.json` với
 
 Nguồn số liệu nằm ở [ghi chú T3](../../ket-qua/script_note.md), [nhật ký sửa](../../ket-qua/fix_log.csv), [báo cáo sau sửa](../../ket-qua/batch_report_sau_sua.json), [QC](../../ket-qua/qc.csv) và [chẩn đoán đã khóa](../../ket-qua/diagnosis.json). Báo cáo T5 mô tả lỗi theo class, khoảng cách và lô, kèm ba phiếu lỗi. [Báo cáo lỗi model](../../ket-qua/model_defect_report.md) · [Phiếu lỗi](../../ket-qua/tickets/)
 
-## Kết luận chuẩn bị phản biện
+## Căn cứ giữ quyết định
 
-Nhóm có căn cứ để giữ các quyết định tại mốc khóa. H2 ở `lo4` cao hơn trung vị các lô đối chiếu 57,4 điểm phần trăm về tỷ lệ Car ngoài Bảng 4.3. H1 ở `lo6` cao hơn trung vị đối chiếu 0,439 m và đi cùng 6/10 box QC có E2. Với `lo5`, số cờ E3 ở Pedestrian giảm từ 3 xuống 0 sau khi xóa ba box E6 và P1 xác nhận hai Car khác đều OK. [Báo cáo T3](../../ket-qua/batch_report.json) · [Nhật ký mở box](../../ket-qua/audit_log.csv) · [Quyết định](../../ket-qua/decision.md)
+- **Release `lo1` và `lo3`.** QC ghi E6 ở 7/10 và 5/11 box. Nhóm giữ Release theo quy tắc xử lý lỗi chung của model vì cùng kiểu box ma xuất hiện ở nhiều lô. **Release `lo2`.** H3 đo lệch tâm 0,465 m trên 61 Car và cũng cảnh báo `lo6`. Ở `lo2`, QC ghi E3 và E4, mỗi mã 2/9 box. [Báo cáo T3](../../ket-qua/batch_report.json) · [Kết quả QC](../../ket-qua/qc.csv) · [Quyết định đã khóa](../../ket-qua/decision.md)
+- **Release `lo5` từ bản sửa.** P4 xóa ba box Pedestrian xác nhận là E6. Số box Pedestrian giảm từ 10 xuống 7, số cờ E3 của class này giảm từ 3 xuống 0. P1 kiểm hai box Car khác trên bản sửa, `s01f18/p1` và `s04f13/p5`, và ghi OK cho cả hai. QC còn E6 ở 3/9 box, cùng kiểu lỗi model thấy ở các lô khác. [Nhật ký sửa](../../ket-qua/fix_log.csv) · [Xác minh vòng 3](../../ket-qua/audit_log.csv) · [Kết quả QC](../../ket-qua/qc.csv)
+- **Rework `lo4` và `lo6`.** Ở `lo4`, 135/135 Car ngoài Bảng 4.3, cao hơn trung vị đối chiếu 57,4 điểm phần trăm. Ở `lo6`, đáy Car cao hơn mặt đất trung vị +0,518 m trên 117 box và QC ghi E2 ở 6/10 box. Nhóm ghi nguyên nhân gốc là `model` cho cả hai lô. Hai lô dùng bản gốc vì bộ kết quả chưa có bản sửa được xác minh cho các sai lệch này. [Ghi chú T3](../../ket-qua/script_note.md) · [Chẩn đoán đã khóa](../../ket-qua/diagnosis.json)
 
-**Điều nhóm bỏ sót khi đối chiếu nội bộ.** Cờ `L-NONE` ở `lo5` vẫn đi cùng lỗi từng box. Ba box có cờ kích thước E3 cần được đối chiếu với vật thật để xác định đúng lỗi E6. Với cảnh báo độ cao, mốc cố định và mặt đất tại vị trí vật có thể cho kết quả khác nhau, như ở Cyclist `lo1`. Nhóm cần dùng CVAT để kiểm các cờ này trước khi áp dụng phép sửa đồng loạt. [Ghi chú T3](../../ket-qua/script_note.md) · [Nhật ký sửa](../../ket-qua/fix_log.csv)
+**Điều nhóm bỏ sót khi đối chiếu nội bộ.** Script báo `L-NONE` ở cấp lô cho `lo5`, nhưng nhóm xác nhận ba box Pedestrian là E6 sau khi soi LiDAR và camera. Trước khi soi, cả ba mang cờ kích thước E3. Vì vậy, nhóm dùng cờ để chọn mẫu và kiểm vật thật trước khi xác định mã lỗi hoặc xóa box. [Ghi chú T3](../../ket-qua/script_note.md) · [Nhật ký sửa](../../ket-qua/fix_log.csv)
 
-Phần đối chiếu đáp án Coach ở T7 và kết luận sau phiên phản biện T8 đang chờ biên bản của nhóm. Bộ hồ sơ hiện trình bày phán quyết đã khóa. [Slide chuẩn bị phản biện](../../ket-qua/present.pdf)
+## Kết luận tại mốc nộp
+
+Coach không công bố đáp án T7. Nhóm chốt theo kết quả rà, xác minh và QC trên bản đã khóa. Phán quyết cuối là **Release** cho `lo1`, `lo2`, `lo3`, `lo5` và **Rework** cho `lo4`, `lo6`. [Quyết định đã khóa](../../ket-qua/decision.md) · [Slide 4](../../ket-qua/present.pdf#page=4)
