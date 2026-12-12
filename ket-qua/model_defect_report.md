@@ -4,7 +4,7 @@
 
 ## 1. Tóm tắt
 
-Ở T1, Nam rà 10 box đầu trên frame `s03f55`, giữ 4, sửa 3 và xóa 3. Khi rà hết frame, bản CVAT còn 13 trong số 38 box ban đầu trong phạm vi 50 m. Ở T3, script cảnh báo rõ về kích thước Car ở `lo4`, lệch tâm Car ở `lo2` và `lo6`, cùng độ cao đáy Car ở `lo6`. Nhật ký T4 đã có kết quả xác minh vòng 3 của `lo5`. Các cảnh báo cấp lô còn lại được đối chiếu với QC và ghi trong bảng quyết định.
+Ở T1, Nam rà 10 box đầu trên frame `s03f55`, giữ 4, sửa 3 và xóa 3. Khi rà hết frame, bản CVAT còn 13 trong số 38 box ban đầu trong phạm vi 50 m. Ở T3, script cảnh báo rõ về kích thước Car ở `lo4`, lệch tâm Car ở `lo2` và `lo6`, cùng độ cao đáy Car ở `lo6`. Ở T4, nhóm xóa ba box Pedestrian ma ở `lo5` và kiểm lại hai box Car khác, cả hai đều OK. Nhóm chọn Release cho `lo1`, `lo2`, `lo3`, `lo5` và Rework cho `lo4` (sai kích thước Car), `lo6` (đáy Car quá cao).
 
 ## 2. Cờ tự động T3 theo class × khoảng cách × batch
 
@@ -33,19 +33,21 @@ Mỗi ô đếm số **box có ít nhất một cờ** trong bản pre-label g�
 | lo6 | Cyclist | 9 | 25 | 6 | T3 |
 | lo6 | Pedestrian | 0 | 2 | 2 | T3 |
 
-## 3. Nguyên nhân gốc
+## 3. Nguyên nhân gốc và kết quả sau sửa
 
 | Batch | Nguyên nhân (nhãn / model / cảm biến / quy trình) | Bằng chứng |
 |---|---|---|
-| lo1, lo3 | Chờ xác minh | Quy tắc dùng mốc đáy cố định gắn cờ `L-Z`. Ở `lo1`, đáy Cyclist có trung vị cao hơn mốc cố định 0,377 m. So với mặt đất cục bộ, độ lệch trung vị là +0,209 m trên 67 box. |
-| lo2 | Chờ xác minh | Tâm box Car lệch 0,465 m so với tâm điểm LiDAR trên 61 box đủ điểm. Cần kiểm góc Top vì điểm LiDAR có thể tập trung ở phía xe đang được quan sát. |
-| lo4 | Chờ xác minh | 135/135 box Car có ít nhất một chiều ngoài khoảng tham chiếu. Trung vị kích thước là 3,54 × 1,49 × 1,27 m. Có thêm cờ `L-Z` từ mốc đáy cố định. |
-| lo5 | Chưa có cảnh báo cấp lô | Báo cáo T3 ghi `L-NONE` và vẫn có cờ trên 66 box riêng lẻ. |
-| lo6 | Chờ xác minh | Đáy Car cao hơn mặt đất cục bộ 0,518 m theo trung vị trên 117 box. Độ lệch tâm ngang là 0,307 m trên 120 box. |
+| lo1, lo3 | model (theo chẩn đoán nhóm) | QC ghi box ma E6 ở 7/10 mẫu `lo1` và 5/11 mẫu `lo3`. Nhóm ghi nhận đây là lỗi chung của model và Release cả hai lô. |
+| lo2 | model (theo chẩn đoán nhóm) | H3 đo lệch tâm ngang 0,465 m trên 61 Car. Nhóm Release bản gốc vì H3 cũng phát hiện hiện tượng này ở `lo6` dùng cùng model. |
+| lo4 | model (theo chẩn đoán nhóm) | 135/135 Car có chiều ngoài khoảng tham chiếu. Trung vị kích thước là 3,54 × 1,49 × 1,27 m. Hai mẫu P2 ghi nhỏ cả ba chiều. Nhóm chọn Rework. |
+| lo5 | model (theo chẩn đoán nhóm) | Nhóm xóa 3 box Pedestrian ma. Cờ E3 giảm từ 3 xuống 0. Hai mẫu vòng 3 đạt và nhóm Release bản sửa. |
+| lo6 | model (theo chẩn đoán nhóm) | Đáy Car cao hơn mặt đất cục bộ 0,518 m theo trung vị trên 117 box. QC ghi E2 ở 6/10 mẫu của lô. Nhóm chọn Rework. |
+
+Nguồn kết quả T4–T6 là `audit_log.csv`, `fix_log.csv`, `batch_report_sau_sua.json`, `qc.csv`, `diagnosis.json` và `decision.md` trên nhánh `LuuNam` tại commit `cc9f68b`. Nhóm quy các lỗi ghi trong bảng quyết định về model. Phép lọc ba box ở `lo5` sửa bộ nhãn bàn giao cho lô này. QC vẫn ghi E6 ở 3/9 box của `lo5` và 7/10 box của `lo1`, 5/11 box của `lo3`. Nhóm Release các lô này theo quy tắc lỗi chung của model.
 
 Nguồn số đo cấp lô là `batch_report.json` và `script_note.md` trên nhánh `LuuNam` tại commit `bb23800`.
 
-**Ghi nhận T4.** [Nhật ký chung](audit_log.csv) có 28 lượt mở, gồm 8 của P1, 8 của P2, 1 của P3 và 11 của P4. Sáu dòng của P1 ở `lo1`, `lo2` ghi đã mở và còn chờ kết quả quan sát. P2 ghi nhận hai box Car ở `lo4` nhỏ cả ba chiều tại `s03f52` (ID 75 trong log P2) và `s04f07` (ID 106). Ở `lo5`, P4 xóa 3 Pedestrian sau khi xác nhận E6, cờ E3 giảm từ 3 xuống 0. P1 xác minh hai Car khác ở vòng 3 và ghi cả hai `OK`.
+**Ghi nhận T4.** Nhật ký chung trên nhánh Nam có 28 lượt mở, gồm 8 của P1, 8 của P2, 1 của P3 và 11 của P4. Sáu dòng của P1 ở `lo1`, `lo2` ghi đã mở và còn chờ kết quả quan sát. P2 ghi nhận hai box Car ở `lo4` nhỏ cả ba chiều tại `s03f52` (ID 75 trong log P2) và `s04f07` (ID 106). Ở `lo5`, P4 xóa 3 Pedestrian sau khi xác nhận E6, cờ E3 giảm từ 3 xuống 0. P1 xác minh hai Car khác ở vòng 3 và ghi cả hai `OK`.
 
 Thủy mở mẫu `lo4 / s02f27 / p19` (`pp_id=959`) trên CVAT local từ bản pre-label gốc và báo chưa thấy xe. Mẫu này còn chờ xác minh, nên cần kiểm các mẫu Car khác để đánh giá cảnh báo kích thước.
 
@@ -62,6 +64,6 @@ Thủy mở mẫu `lo4 / s02f27 / p19` (`pp_id=959`) trên CVAT local từ bản
 
 ## 5. Chưa xem
 
-- Chưa có lượt soi T4 cho `lo6` trong nhật ký chung. [Báo cáo sau sửa](batch_report_sau_sua.json) đang tính trên bản gốc của `lo6`, nên tiếp tục ghi nhận các cờ `L-Z` và `L-XY` ở lô này.
-- [Nhật ký sửa](fix_log.csv) đang ghi phép bỏ 3 box ở `lo5`. Mẫu QC của `lo5` còn 3/9 box có E6. [Bảng quyết định](decision.md) ghi nhận lý do Release của nhóm.
+- Chưa có lượt soi T4 cho `lo6` trong nhật ký chung. Báo cáo sau sửa đang tính trên bản gốc của `lo6`, nên tiếp tục ghi nhận các cờ `L-Z` và `L-XY` ở lô này.
+- Nhật ký sửa đang ghi phép bỏ 3 box ở `lo5`. Mẫu QC của `lo5` còn 3/9 box có E6. Bảng quyết định ghi nhận lý do Release của nhóm.
 - T1 chỉ dùng một frame. Cần đối chiếu bằng mắt các lỗi thiếu box, sai class và sai đánh dấu che khuất ở những mẫu được chọn trong sáu lô.
