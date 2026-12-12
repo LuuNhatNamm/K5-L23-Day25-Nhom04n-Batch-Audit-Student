@@ -32,7 +32,7 @@ Frame T1: `s03f55` (Nam chọn).
 
 - Lần đầu mình chạy `pp_prelabel.py` với cấu hình gốc và dựng task 38 box. Sau khi nhóm quyết định dùng `best_config` của Day 14, mình chạy lại với cấu hình đó và dựng lại task. **Task 24** là task T1 chính thức (18 box). Task 38 box bỏ không dùng.
 - Xuất `local/t1_pre.csv` (18 hộp, 1 frame) và gửi Thủy, Quang cùng ID task để sửa 10 box đầu và chạy ba phép `cost`.
-- Số lượt mở box thuộc 6 lô trong T1: 8
+- Số lượt mở box thuộc 6 lô trong T1: 3
 
 ## 4. T2 · Số lượng theo lô
 
