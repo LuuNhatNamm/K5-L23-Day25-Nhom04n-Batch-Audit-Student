@@ -111,7 +111,7 @@ Số `n` trong script có thể nhỏ hơn số ở T2 vì script bỏ box xa h�
 Lỗi cả lô là lệch có hệ thống của một class trong một lô, khác rõ so với các lô còn lại (ví dụ lo6 đáy Car cao hơn mặt đất 0,518 m so với 0,079 m), và sửa bằng một tham số chung. Lỗi một box là lỗi lẻ (mã E1–E8), phải sửa hoặc xóa từng box.
 
 2. Khi nào giữ hoặc hoàn tác phép sửa?
-Giữ khi chỉ số đo trước và sau tốt lên và ít nhất 2 box khác xác minh đúng. Hoàn tác khi chỉ số hoặc quan sát xấu đi, và phải làm trước khi rút QC.
+Giữ khi chỉ số đo trước và sau tốt lên và ít nhất 2 box khác xác minh đúng. Hoàn tác khi chỉ số hoặc quan sát xấu đi, và phải làm trước khi rút QC. Ở `lo5`, P4 xóa 3 box Pedestrian được xác nhận là box ma (E6). Số box Pedestrian giảm từ 10 xuống 7, số cờ E3 của class này giảm từ 3 xuống 0. P1 kiểm hai box Car khác trên bản sửa, `s01f18/p1` và `s04f13/p5`, cả hai đều OK. [Nhật ký sửa](../../ket-qua/fix_log.csv) · [Nhật ký xác minh](../../ket-qua/audit_log.csv)
 
 3. Lô sau sửa chỉ còn 7 box đủ điều kiện QC thì sao?
 Xem hết 7 box, chọn Hold và ghi qc_shortfall trong diagnosis.json, kèm root_cause. Mẫu thiếu được bù từ lô khác cho đủ 60 box.
